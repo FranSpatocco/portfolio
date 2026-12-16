@@ -771,6 +771,16 @@ Lo que aprendí / problema que resolví:
     pero el sitio y el asistente la siguen conociendo) y el interlineado volvió a 1.45.
   - La captura del README estaba vieja (hero anterior): se regeneró desde producción.
 
+[16/12/2026] DECISIÓN — Favicon a partir del monograma "FS"
+Qué es: ícono de pestaña (SVG + PNG 32×32 + favicon.ico) y apple-touch-icon
+  180×180, con el mismo violeta (#4352d6) y la misma tipografía (Geist Bold)
+  que el monograma del header.
+Para qué lo usé: src/app/icon1.svg, icon2.png, apple-icon.png y favicon.ico,
+  con la convención de archivos de Next (sirve igual en /es y /en).
+Por qué esto y no otra cosa: las letras del SVG van convertidas a trazos
+  (con opentype.js, fuera del repo), así no dependen de que el visitante
+  tenga la fuente. El apple-icon va sin esquinas redondeadas: iOS las aplica.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
