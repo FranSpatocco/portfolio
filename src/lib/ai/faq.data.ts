@@ -461,12 +461,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Sabe backend o Node.js?",
       k: ["backend", "back+end", "node", "api+rest", "apis"],
-      a: "Su fuerte es el frontend, pero usa Node.js, rutas de servidor de Next.js e integración de APIs REST. En el Dashboard con IA, la API de Claude se consulta desde el servidor.",
+      a: "Su fuerte es el frontend, pero usa Node.js, rutas de servidor de Next.js e integración de APIs REST. En el Dashboard con IA, la API de Claude se consulta desde el servidor. Además está aprendiendo backend en Python: Grano API, una API propia en desarrollo con FastAPI y PostgreSQL.",
     },
     en: {
       q: "Does he know back-end or Node.js?",
       k: ["backend", "back+end", "node", "rest+api", "apis"],
-      a: "His strength is the front end, but he uses Node.js, Next.js server routes and REST API integration. In the AI dashboard, the Claude API is called from the server.",
+      a: "His strength is the front end, but he uses Node.js, Next.js server routes and REST API integration. In the AI dashboard, the Claude API is called from the server. He is also learning Python back-end work: Grano API, his own API in development with FastAPI and PostgreSQL.",
     },
   },
   {
@@ -573,12 +573,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Sabe Python?",
       k: ["python"],
-      a: "Todavía no lo usa en sus proyectos publicados: hoy está sumando Python y RAG para crecer hacia AI Engineering. Su stack actual es JavaScript, TypeScript y Dart.",
+      a: "Todavía no lo usa en sus proyectos publicados, pero lo está aprendiendo: lo usa en Grano API, una API propia en desarrollo con FastAPI y PostgreSQL, y está sumando RAG para crecer hacia AI Engineering. Su stack principal es JavaScript, TypeScript y Dart.",
     },
     en: {
       q: "Does he know Python?",
       k: ["python"],
-      a: "He does not use it yet in his published projects: he is adding Python and RAG to grow toward AI engineering. His current stack is JavaScript, TypeScript and Dart.",
+      a: "He does not use it yet in his published projects, but he is learning it: he uses it in Grano API, his own API in development with FastAPI and PostgreSQL, and is adding RAG to grow toward AI engineering. His main stack is JavaScript, TypeScript and Dart.",
     },
   },
   {
