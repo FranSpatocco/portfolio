@@ -810,6 +810,22 @@ Dato a cuidar: la respuesta de riesgos dice "menos de un año de experiencia
   cliente real usando Grano & Co.: el sitio lo presenta como proyecto de
   portfolio con datos de ejemplo.
 
+[16/12/2026] PROBLEMA — El banco fijo respondía de más por una sola palabra
+Qué es: "¿qué riesgos correría una empresa al contratarlo como semi-senior?"
+  caía en "El sitio no le asigna un nivel" por la palabra "semi-senior", y
+  "firebase es de petes" caía en la ficha de Firebase.
+Para qué lo usé: faq.ts. Además de reconocer una forma, la entrada tiene que
+  conocer todas las palabras de la pregunta: las de su propia pregunta y sus
+  formas (v agrega variantes, ej. "API de Claude") más una lista de palabras
+  de relleno. Si sobra una palabra que no conoce, la pregunta va a Claude.
+Por qué esto y no otra cosa: subir el umbral de largo no separa estos casos
+  (las dos preguntas son cortas). Mirar qué palabras sobran sí.
+Lo que aprendí: un matcher conservador se prueba con las preguntas reales
+  que fallaron. Quedaron como tests, junto con las preguntas sugeridas del
+  inicio y una tanda de preguntas normales que tienen que seguir saliendo
+  del banco. Efecto colateral aceptado: "¿Qué hizo en Laufen?" y las
+  preguntas con una palabra rara ahora van a Claude (cuesta centavos).
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

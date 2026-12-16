@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { faq } from "./faq.data";
-import { answerFromFaq, findFaq, normalize } from "./faq";
+import { answerFromFaq, findFaq, normalize, unknownWords } from "./faq";
+import en from "../../../messages/en.json";
+import es from "../../../messages/es.json";
 import { SOURCE_IDS } from "./schema";
 
 const LANGS = ["es", "en"] as const;
@@ -148,5 +150,42 @@ describe("saludos, asistente, foco y riesgos", () => {
 
   it("la pregunta de qué estudia sigue yendo a su ficha", () => {
     expect(ans("¿Qué está estudiando ahora?", "es")).toMatch(/Cursa la Tecnicatura/);
+  });
+});
+
+describe("matcher: palabras que la entrada no conoce", () => {
+  const ans = (q: string, lang: "es" | "en") => answerFromFaq(q, lang)?.answer ?? null;
+
+  it("la opinión sobre un tema no se responde con la ficha del tema", () => {
+    expect(ans("firebase es de petes", "es")).toBeNull();
+    expect(ans("Firebase is for noobs", "en")).toBeNull();
+    expect(unknownWords("firebase es de petes", faq.find((e) => e.id === "firebase")!, "es")).toEqual(["petes"]);
+  });
+
+  it("una pregunta de riesgos con 'semi-senior' no cae en la respuesta de nivel", () => {
+    const q = "¿qué riesgos correría una empresa al contratarlo como semi-senior?";
+    expect(ans(q, "es")).toBeNull(); // va a Claude
+    expect(ans("What risks would a company take hiring him as a mid-level?", "en")).toBeNull();
+  });
+
+  it("las preguntas sugeridas del inicio se siguen reconociendo en el banco", () => {
+    for (const [lang, m] of [["es", es], ["en", en]] as const) {
+      for (const [key, chip] of Object.entries(m.ask.chips)) {
+        expect(answerFromFaq(chip.q, lang), `${lang} ${key}`).not.toBeNull();
+      }
+    }
+  });
+
+  it.each([
+    ["¿Sabe React?", "es", /React/],
+    ["¿Tiene experiencia con TypeScript?", "es", /TypeScript/],
+    ["¿Cuánto cobra?", "es", /./],
+    ["¿Puede trabajar remoto?", "es", /remoto/],
+    ["¿Hizo apps con Flutter?", "es", /Flutter/],
+    ["Does he know TypeScript?", "en", /TypeScript/],
+    ["Can he work remotely?", "en", /remote/i],
+    ["firebase", "es", /Firestore|Dashboard/],
+  ] as const)("las preguntas normales siguen respondiéndose: %s", (q, lang, re) => {
+    expect(ans(q, lang)).toMatch(re);
   });
 });

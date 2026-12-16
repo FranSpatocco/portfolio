@@ -13,7 +13,9 @@ import type { SourceId } from "./contract";
 // - over: ids de las entradas a las que esta les gana cuando encajan las dos
 // - weak: cede ante cualquier otra entrada (un saludo + una pregunta real)
 
-export type FaqLang = { q: string; k: string[]; a: string };
+// v = palabras extra que la entrada acepta en la pregunta sin reconocerla por sí
+// solas (ver unknownWords en faq.ts); sirve para variantes como "con la API de Claude"
+export type FaqLang = { q: string; k: string[]; a: string; v?: string[] };
 export type FaqEntry = {
   id: string;
   sources: SourceId[];
@@ -870,11 +872,13 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Qué proyectos tiene?",
       k: ["que+proyectos", "cuales+proyectos", "tiene+proyectos", "portfolio+de", "que+hizo", "que+construyo", "que+armo", "trabajos+publicados"],
+      v: ["api", "claude"],
       a: "Tres de 2026: el Dashboard con IA para una cafetería (Grano & Co.), Laufen (app de running en Flutter) y este portfolio. Los dos primeros tienen demo y código público.",
     },
     en: {
       q: "What projects does he have?",
       k: ["what+projects", "which+projects", "have+projects", "what+has+he+built", "what+did+he+build", "what+has+he+made", "published+work"],
+      v: ["api", "claude"],
       a: "Three from 2026: the AI dashboard for a coffee shop (Grano & Co.), Laufen (a running app in Flutter) and this portfolio. The first two have a live demo and public code.",
     },
   },
