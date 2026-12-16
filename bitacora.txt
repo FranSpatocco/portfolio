@@ -863,6 +863,21 @@ Por qué esto y no otra cosa: antes el sitio y el README de Grano decían lo
   que se puede afirmar. El CV en PDF no menciona el uso y no se tocó.
 Test: ni el asistente ni el banco pueden volver a decir "ficticio/simulado".
 
+[16/12/2026] DECISIÓN — CV: Grano figura en uso real
+Qué es: en cv/cv-data.mjs, el proyecto Grano & Co. (ES y EN) abre con "En uso
+  en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente). La
+  demo pública usa datos de ejemplo." / su versión en inglés. Es la misma
+  frase del sitio, sin métricas ni tiempos de uso.
+Para qué lo usé: reemplaza la viñeta "Panel que unifica ventas, stock y
+  pedidos…", porque el título del proyecto ya dice qué es. Con una viñeta más
+  el CV pasaba a 2 páginas (npm run cv lo avisa); tiene que seguir en una.
+Consistencia con el sitio revisada: Python, FastAPI y PostgreSQL no figuran
+  como experiencia en el CV (el perfil dice "sumando Python y RAG"); inglés
+  B1 certificado por Hilet; ningún "ficticio/simulado". El PDF lleva el email;
+  los HTML de cv/out no se publican (están en .gitignore).
+Se probó una fila "Aprendiendo ahora: Python, FastAPI, PostgreSQL" en
+  Aptitudes: no entra en una página, así que no se agregó.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

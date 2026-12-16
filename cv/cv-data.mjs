@@ -42,7 +42,7 @@ export const cv = {
         ],
         stack: "Next.js, TypeScript, Firebase, API de Claude",
         bullets: [
-          "Panel que unifica ventas, stock y pedidos, con alertas de stock bajo y mapa de horas pico.",
+          "En uso en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente). La demo pública usa datos de ejemplo.",
           "Resumen semanal generado con la API de Claude desde el servidor, con validación de la respuesta (Zod), caché, límites de uso y un plan B por reglas si la IA falla.",
           "Hecho con Claude Code (CLAUDE.md, servidores MCP como context7) y Playwright para verificar en el navegador.",
           "Tests con Vitest, CSP, 100 de accesibilidad en Lighthouse; CI con GitHub Actions y deploy en Vercel.",
@@ -151,7 +151,7 @@ export const cv = {
         ],
         stack: "Next.js, TypeScript, Firebase, Claude API",
         bullets: [
-          "Dashboard that unifies sales, stock and orders, with low-stock alerts and a peak-hours map.",
+          "In use at a coffee shop in Mar del Plata (name changed at the client's request). The public demo uses sample data.",
           "Weekly AI summary generated server-side with the Claude API: output validated with Zod, caching, usage limits and a rule-based fallback if the model fails.",
           "Built with Claude Code (CLAUDE.md, MCP servers like context7) and Playwright for browser checks.",
           "Vitest tests, CSP, 100 Lighthouse accessibility; CI with GitHub Actions, deployed on Vercel.",
