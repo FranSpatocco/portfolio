@@ -34,6 +34,8 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
+  // Idioma inválido (ej. /foo.txt): sin metadata, el layout responde 404.
+  if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
   const title = t("title", { name: site.name });
   const description = t("description", { name: site.name });

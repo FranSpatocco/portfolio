@@ -23,9 +23,13 @@ function fail(status: number, body: AskError, headers: Record<string, string> = 
   return Response.json(body, { status, headers: { ...noStore, ...headers } });
 }
 
-/** IP del cliente según Vercel (el primer valor de x-forwarded-for). */
+/** IP del cliente según Vercel (x-real-ip lo fija la plataforma; x-forwarded-for puede venir falsificado por el cliente). */
 function clientIp(req: NextRequest): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  return (
+    req.headers.get("x-real-ip")?.trim() ||
+    req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ||
+    "local"
+  );
 }
 
 /** Los navegadores mandan Origin en los POST: si es de otro sitio, se rechaza. */
