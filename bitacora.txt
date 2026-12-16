@@ -913,6 +913,20 @@ Por qué esto y no otra cosa: el texto anterior sonaba al límite global; el
 Lo que aprendí: el 8 está escrito en el texto (no hay interpolación), así que
   el test avisa si cambia AI_IP_DAILY_LIMIT por defecto y el texto queda viejo.
 
+[16/12/2026] PROBLEMA — Límite de gasto de Anthropic mostraba un error genérico
+Qué es: si la API de Anthropic respondía 429, 402 o un error de créditos o
+  facturación, la ruta contestaba 502 "unavailable" (mensaje genérico).
+Para qué lo usé: provider-limit.ts (isProviderLimitError) y route.ts: esos
+  casos ahora devuelven 429 con el código global_limit, o sea el mismo texto
+  que el tope global. Los demás errores de la API siguen siendo 502.
+Por qué esto y no otra cosa: para el visitante es lo mismo que el tope global
+  (no puede hacer nada y volver a intentar no sirve). 402 y 429 cuentan
+  siempre; 400 y 403 sólo si el mensaje habla de créditos, facturación,
+  gasto o cuota, para no tapar errores de programación.
+Lo que aprendí: no hay bucle propio; el SDK reintenta una sola vez (maxRetries
+  1) y la ruta no vuelve a llamar. Sin Retry-After: no se sabe cuándo se
+  libera un límite de gasto. Tests con Anthropic.APIError.generate.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

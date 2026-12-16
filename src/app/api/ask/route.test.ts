@@ -112,6 +112,33 @@ describe("POST /api/ask", () => {
     expect(await res.json()).toEqual({ error: "unavailable" });
   });
 
+  it("si Anthropic rechaza por gasto, facturación o rate limit, responde como el tope global y no reintenta", async () => {
+    const Anthropic = (await import("@anthropic-ai/sdk")).default;
+    const err = (status: number, message: string) =>
+      Anthropic.APIError.generate(status, { type: "error", error: { type: "x", message } }, message, new Headers());
+    for (const e of [
+      err(429, "rate limit exceeded"),
+      err(402, "payment required"),
+      err(400, "Your credit balance is too low to access the Anthropic API"),
+    ]) {
+      askClaude.mockReset().mockRejectedValue(e);
+      const res = await POST(request(valid));
+      expect(res.status).toBe(429);
+      expect(await res.json()).toEqual({ error: "global_limit" });
+      expect(askClaude).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it("otros errores de la API siguen siendo un 502 genérico", async () => {
+    const Anthropic = (await import("@anthropic-ai/sdk")).default;
+    askClaude.mockRejectedValue(
+      Anthropic.APIError.generate(500, { type: "error", error: { type: "x", message: "boom" } }, "boom", new Headers()),
+    );
+    const res = await POST(request(valid));
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ error: "unavailable" });
+  });
+
   it("responde las preguntas frecuentes sin llamar a Claude ni gastar topes", async () => {
     const res = await POST(request({ q: "¿Cuánto cuesta cada pregunta al asistente?", lang: "es" }));
     expect(res.status).toBe(200);

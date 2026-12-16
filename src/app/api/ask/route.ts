@@ -6,6 +6,7 @@ import type { AskAnswer, AskError } from "@/lib/ai/contract";
 import { answerFromFaq } from "@/lib/ai/faq";
 import { buildEntry, logQuestion } from "@/lib/ai/log";
 import { consumeAsk, getLimiter, secondsUntilNextDay } from "@/lib/ai/limits";
+import { isProviderLimitError } from "@/lib/ai/provider-limit";
 import { askRequestSchema } from "@/lib/ai/schema";
 
 // Preguntas libres al portfolio, respondidas por Claude con lo que publica
@@ -103,6 +104,12 @@ export async function POST(req: NextRequest) {
     background(() => logQuestion(buildEntry(parsed.data.q, "ai", result.costUsd)));
     return Response.json(result, { headers: noStore });
   } catch (e) {
+    // Límite de gasto, facturación o rate limit de Anthropic: mismo mensaje que el tope
+    // global. Sin reintentos acá (el SDK ya reintenta una sola vez) ni Retry-After: no sabemos cuándo vuelve.
+    if (isProviderLimitError(e)) {
+      console.error("Anthropic rechazó la llamada por límite de gasto o rate limit:", (e as Error).message);
+      return fail(429, { error: "global_limit" });
+    }
     const expected =
       e instanceof AiRefusalError ||
       e instanceof AiIncompleteError ||
