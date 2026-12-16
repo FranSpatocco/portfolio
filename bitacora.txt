@@ -891,6 +891,16 @@ Problema: el CV en inglés se pasaba a 2 páginas. Medido con el HTML en modo
 Lo que aprendí: capturar el CV a 794 px engaña (no es el ancho real de
   impresión); para revisar el layout hay que usar 680 px.
 
+[16/12/2026] DECISIÓN — Tope global del asistente de 300 a 600 por día
+Qué es: AI_GLOBAL_DAILY_CAP por defecto pasa a 600; el tope por visitante
+  sigue en 8. Si la variable existe en el entorno, gana sobre el default.
+Para qué lo usé: limits.ts, .env.example, CLAUDE.md y la respuesta del banco
+  fijo sobre el costo del asistente (ES y EN), más el test de los defaults.
+Por qué esto y no otra cosa: con 300 el asistente se agotaba antes de fin de
+  día con poco tráfico; cada pregunta libre cuesta centavos.
+Lo que aprendí: revisar en Vercel que AI_GLOBAL_DAILY_CAP no esté cargada con
+  300 o 150, porque pisaría el default nuevo.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
