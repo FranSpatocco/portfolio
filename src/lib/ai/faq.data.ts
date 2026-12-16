@@ -7,11 +7,21 @@ import type { SourceId } from "./contract";
 //
 // k = formas de reconocer la pregunta: frases sin tildes y en minúscula, con las
 // palabras unidas por "+" (deben aparecer seguidas; la última puede ser sólo el
-// comienzo de una palabra). Si una pregunta encaja con una sola entrada, se
-// responde desde acá; si encaja con varias o con ninguna, la responde Claude.
+// comienzo de una palabra; con "!" al final debe ser la palabra entera). Si una
+// pregunta encaja con una sola entrada, se responde desde acá; si encaja con
+// varias o con ninguna, la responde Claude. Dos excepciones, explícitas:
+// - over: ids de las entradas a las que esta les gana cuando encajan las dos
+// - weak: cede ante cualquier otra entrada (un saludo + una pregunta real)
 
 export type FaqLang = { q: string; k: string[]; a: string };
-export type FaqEntry = { id: string; sources: SourceId[]; es: FaqLang; en: FaqLang };
+export type FaqEntry = {
+  id: string;
+  sources: SourceId[];
+  es: FaqLang;
+  en: FaqLang;
+  over?: string[];
+  weak?: boolean;
+};
 
 export const faq: FaqEntry[] = [
   // ───────── Disponibilidad y condiciones ─────────
@@ -156,13 +166,44 @@ export const faq: FaqEntry[] = [
     },
   },
 
+  // ───────── Saludo y asistente ─────────
+  {
+    id: "greeting",
+    sources: ["about"],
+    weak: true,
+    es: {
+      q: "Hola",
+      k: ["hola!", "holas!", "buenas!", "buen+dia", "buenos+dias", "buenas+tardes", "buenas+noches", "saludos!", "que+tal"],
+      a: "¡Hola! Soy el asistente del portfolio de Franco. Podés preguntarme por sus proyectos, su stack, cómo trabaja, si está disponible o cómo contactarlo.",
+    },
+    en: {
+      q: "Hello",
+      k: ["hi!", "hello!", "hey!", "good+morning", "good+afternoon", "good+evening", "greetings!", "what+s+up"],
+      a: "Hi! I'm the assistant on Franco's portfolio. You can ask me about his projects, his stack, how he works, whether he is available or how to contact him.",
+    },
+  },
+  {
+    id: "whoareyou",
+    sources: ["about", "work", "availability"],
+    es: {
+      q: "¿Quién eres?",
+      k: ["quien+eres", "quien+sos", "que+eres", "que+sos", "de+que+puedes+hablar", "de+que+podes+hablar", "que+puedo+preguntarte", "que+te+puedo+preguntar", "que+puedo+preguntar", "para+que+sirves"],
+      a: "Soy el asistente del portfolio de Franco Spatocco. Respondo con lo que dice este sitio: sus proyectos, su stack, cómo trabaja, su disponibilidad y cómo contactarlo.",
+    },
+    en: {
+      q: "Who are you?",
+      k: ["who+are+you", "what+are+you", "what+can+you+talk+about", "what+can+i+ask", "what+should+i+ask", "what+can+you+do", "what+do+you+know"],
+      a: "I'm the assistant on Franco Spatocco's portfolio. I answer with what this site says: his projects, his stack, how he works, his availability and how to contact him.",
+    },
+  },
+
   // ───────── Perfil ─────────
   {
     id: "who",
     sources: ["about"],
     es: {
       q: "¿Quién es Franco?",
-      k: ["quien+es", "quien+sos", "presentacion", "presentate", "cuentame", "sobre+franco"],
+      k: ["quien+es", "presentacion", "presentate", "cuentame", "sobre+franco"],
       a: "Franco Spatocco es Analista de Sistemas y desarrolla apps web con IA integrada, con React, TypeScript y Next.js. Arma proyectos de punta a punta, del diseño al deploy.",
     },
     en: {
@@ -1064,16 +1105,46 @@ export const faq: FaqEntry[] = [
     },
   },
   {
+    id: "focus",
+    sources: ["about", "ai-dashboard"],
+    over: ["studying", "education", "whyhire", "risks"],
+    es: {
+      q: "¿Por qué contratarlo si estudia otra cosa?",
+      k: ["mantenimiento+industrial", "estudia+otra", "otra+carrera", "otra+cosa", "enfocado", "enfocada", "foco+en+desarrollo"],
+      a: "Estudia la tecnicatura en paralelo, pero su foco profesional es el desarrollo web con IA: ahí tiene proyectos en producción, código público y trabaja como freelance desde agosto de 2026.",
+    },
+    en: {
+      q: "Why hire him if he is studying something else?",
+      k: ["industrial+maintenance", "studies+something+else", "something+else", "other+degree", "focused", "focus+on+development"],
+      a: "He studies the technical degree alongside, but his professional focus is web development with AI: that is where he has projects in production, public code and has worked as a freelancer since August 2026.",
+    },
+  },
+  {
+    id: "risks",
+    sources: ["about", "ai-dashboard", "laufen"],
+    over: ["whyhire", "seniority", "years"],
+    es: {
+      q: "¿Qué riesgos tiene contratarlo?",
+      k: ["riesgo", "puntos+debiles", "punto+debil", "debilidad", "desventaja", "por+que+contratar", "por+que+deberia+contratar"],
+      a: "Tiene menos de un año de experiencia profesional en IT. Lo compensa con proyectos en producción, código público para revisar y demos que se pueden probar sin registrarse.",
+    },
+    en: {
+      q: "What are the risks of hiring him?",
+      k: ["risk", "weak+points", "weak+point", "weakness", "drawback", "downside", "why+hire", "why+should+we+hire", "why+should+i+hire"],
+      a: "He has less than a year of professional IT experience. He makes up for it with projects in production, public code to review and demos you can try without signing up.",
+    },
+  },
+  {
     id: "whyhire",
     sources: ["about", "ai-dashboard"],
     es: {
-      q: "¿Por qué contratarlo?",
-      k: ["por+que+contratar", "por+que+elegir", "por+que+deberia", "valor+agregado", "fortalezas", "diferencia"],
+      q: "¿Qué fortalezas tiene?",
+      k: ["por+que+elegir", "por+que+deberia", "valor+agregado", "fortalezas", "diferencia"],
       a: "Entrega proyectos de punta a punta (diseño, código, deploy) con IA integrada y bien resuelta: servidor, validación, caché, límites y plan B. Trabaja con herramientas agénticas entendiendo cada línea, y todo su trabajo se puede revisar.",
     },
     en: {
-      q: "Why hire him?",
-      k: ["why+hire", "why+choose", "why+should", "added+value", "strengths", "what+sets"],
+      q: "What are his strengths?",
+      k: ["why+choose", "why+should", "added+value", "strengths", "what+sets"],
       a: "He delivers projects end to end (design, code, deploy) with AI integrated and done properly: server, validation, caching, limits and a fallback. He works with agentic tools understanding every line, and all his work can be reviewed.",
     },
   },

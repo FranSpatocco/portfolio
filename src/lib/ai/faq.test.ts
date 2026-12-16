@@ -6,9 +6,9 @@ import { SOURCE_IDS } from "./schema";
 const LANGS = ["es", "en"] as const;
 
 describe("banco de preguntas frecuentes", () => {
-  it("tiene 75 preguntas con id único", () => {
-    expect(faq).toHaveLength(75);
-    expect(new Set(faq.map((e) => e.id)).size).toBe(75);
+  it("tiene 79 preguntas con id único", () => {
+    expect(faq).toHaveLength(79);
+    expect(new Set(faq.map((e) => e.id)).size).toBe(79);
   });
 
   it.each(LANGS)("cada pregunta (%s) se reconoce a sí misma y a ninguna otra", (lang) => {
@@ -86,5 +86,67 @@ describe("answerFromFaq", () => {
 describe("normalize", () => {
   it("saca tildes, eñes y signos", () => {
     expect(normalize("¿Cuántos años de experiencia?")).toBe("cuantos anos de experiencia");
+  });
+});
+
+describe("saludos, asistente, foco y riesgos", () => {
+  const ans = (q: string, lang: "es" | "en") => answerFromFaq(q, lang)?.answer ?? null;
+
+  it.each([
+    ["hola", "es"],
+    ["¡Buenas!", "es"],
+    ["Buenos días", "es"],
+    ["hi", "en"],
+    ["Hello!", "en"],
+    ["hey", "en"],
+  ] as const)("saluda: %s", (q, lang) => {
+    expect(ans(q, lang)).toMatch(/asistente|assistant/);
+  });
+
+  it("un saludo no se confunde con otras palabras ni tapa la pregunta de verdad", () => {
+    expect(ans("What is his stack", "en")).not.toMatch(/Hi!/);
+    expect(ans("¿Está disponible para trabajar? Hola", "es")).toMatch(/disponible para empezar/);
+    expect(ans("Hello, is he available to work?", "en")).toMatch(/available to start/);
+  });
+
+  it.each([
+    ["¿Quién eres?", "es"],
+    ["¿Qué sos?", "es"],
+    ["¿Qué eres?", "es"],
+    ["¿De qué podés hablar?", "es"],
+    ["¿Qué puedo preguntarte?", "es"],
+    ["Who are you?", "en"],
+    ["What can I ask?", "en"],
+  ] as const)("explica qué es el asistente: %s", (q, lang) => {
+    expect(ans(q, lang)).toMatch(/Soy el asistente|I'm the assistant/);
+  });
+
+  it("'¿Quién es Franco?' sigue yendo a la ficha de Franco", () => {
+    expect(ans("¿Quién es Franco?", "es")).toMatch(/Analista de Sistemas/);
+  });
+
+  it.each([
+    ["¿Por qué contratarlo si estudia otra cosa?", "es"],
+    ["¿Está enfocado en desarrollo?", "es"],
+    ["¿Estudia Mantenimiento Industrial?", "es"],
+    ["Why hire him if he studies something else?", "en"],
+    ["Is he focused on development?", "en"],
+  ] as const)("foco profesional: %s", (q, lang) => {
+    expect(ans(q, lang)).toMatch(/tecnicatura en paralelo|technical degree alongside/);
+  });
+
+  it.each([
+    ["¿Qué riesgos tiene contratarlo?", "es"],
+    ["¿Cuáles son sus puntos débiles?", "es"],
+    ["¿Por qué contratarlo?", "es"],
+    ["What are the risks of hiring him?", "en"],
+    ["What are his weak points?", "en"],
+    ["Why hire him?", "en"],
+  ] as const)("riesgos: %s", (q, lang) => {
+    expect(ans(q, lang)).toMatch(/menos de un año|less than a year/);
+  });
+
+  it("la pregunta de qué estudia sigue yendo a su ficha", () => {
+    expect(ans("¿Qué está estudiando ahora?", "es")).toMatch(/Cursa la Tecnicatura/);
   });
 });

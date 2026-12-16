@@ -27,6 +27,8 @@ export function normalize(text: string): string {
  * ("empez" reconoce "empezar").
  */
 function hasPhrase(haystack: string, form: string): boolean {
+  // "!" al final: la última palabra tiene que estar entera ("hi" no es "history")
+  if (form.endsWith("!")) return `${haystack} `.includes(` ${form.slice(0, -1).replaceAll("+", " ")} `);
   return haystack.includes(` ${form.replaceAll("+", " ")}`);
 }
 
@@ -39,7 +41,16 @@ export function findFaq(question: string, lang: AskRequest["lang"]): FaqEntry[] 
   const text = normalize(question);
   if (question.length > MAX_CHARS || text.split(" ").length > MAX_WORDS) return [];
   const haystack = ` ${text}`;
-  return faq.filter((entry) => matches(haystack, entry[lang].k));
+  return resolve(faq.filter((entry) => matches(haystack, entry[lang].k)));
+}
+
+/** Si encajan varias, deja las que no pierden ante otra (over) y descarta los saludos (weak). */
+function resolve(found: FaqEntry[]): FaqEntry[] {
+  if (found.length < 2) return found;
+  const beaten = new Set(found.flatMap((e) => e.over ?? []));
+  const kept = found.filter((e) => !beaten.has(e.id));
+  const strong = kept.filter((e) => !e.weak);
+  return strong.length > 0 ? strong : kept;
 }
 
 /** La respuesta del banco, o null si la pregunta tiene que ir a Claude. */

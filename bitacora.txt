@@ -794,6 +794,22 @@ Por qué esto y no otra cosa: un bot que rastrea el HTML no ve la dirección.
 Nota: el CV en PDF (cv/cv-data.mjs) sigue llevando el email, a propósito:
   es un documento que se descarga y se manda a mano.
 
+[16/12/2026] DECISIÓN — Banco fijo: saludos, "quién sos", foco y riesgos
+Qué es: cuatro respuestas nuevas del banco (ES y EN): saludo, qué es el
+  asistente, "¿por qué contratarlo si estudia otra cosa?" (foco en desarrollo)
+  y riesgos / puntos débiles / "¿por qué contratarlo?".
+Para qué lo usé: faq.data.ts. Dos reglas explícitas para los cruces entre
+  entradas: over (esta le gana a las ids listadas) y weak (el saludo cede si
+  la pregunta trae algo más). Una clave con "!" al final exige la palabra
+  entera: "hi" no tiene que reconocer "his" ni "history".
+Por qué esto y no otra cosa: antes, cuando encajaban dos entradas la pregunta
+  iba a Claude; con over/weak el cruce se resuelve a propósito y queda en un
+  test. "¿Por qué contratarlo?" pasó de "fortalezas" a "riesgos".
+Dato a cuidar: la respuesta de riesgos dice "menos de un año de experiencia
+  profesional en IT" (freelance desde agosto de 2026). No dice que haya un
+  cliente real usando Grano & Co.: el sitio lo presenta como proyecto de
+  portfolio con datos de ejemplo.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
