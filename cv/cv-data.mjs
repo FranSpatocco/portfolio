@@ -118,7 +118,7 @@ export const cv = {
     ],
     languages: [
       { label: "Español", value: "Nativo" },
-      { label: "Inglés", value: "Intermedio (B1 certificado)" },
+      { label: "Inglés", value: "Intermedio (B1 certificado por Hilet)" },
     ],
     courses: [],
   },
@@ -225,7 +225,7 @@ export const cv = {
     ],
     languages: [
       { label: "Spanish", value: "Native" },
-      { label: "English", value: "Intermediate (B1 certified)" },
+      { label: "English", value: "Intermediate (B1 certified by Hilet)" },
     ],
     courses: [],
   },

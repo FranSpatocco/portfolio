@@ -247,12 +247,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Qué nivel de inglés tiene?",
       k: ["nivel+de+ingles", "que+idiomas", "idiomas+habla", "habla+ingles", "sabe+ingles", "tiene+ingles"],
-      a: "Inglés intermedio, con B1 certificado. Español nativo. El sitio está disponible en ambos idiomas.",
+      a: "Inglés intermedio, con B1 certificado por Hilet. Español nativo. El sitio está disponible en ambos idiomas.",
     },
     en: {
       q: "What is his English level?",
       k: ["english+level", "level+of+english", "what+languages", "languages+does", "speak+english"],
-      a: "Intermediate English, with a B1 certificate. Native Spanish. The site is available in both languages.",
+      a: "Intermediate English, with a B1 certificate from Hilet. Native Spanish. The site is available in both languages.",
     },
   },
   {
@@ -261,12 +261,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Tiene certificaciones o cursos?",
       k: ["certificacion", "certificado", "cursos", "claude+academy", "capacitacion"],
-      a: "Hizo Claude Academy: Claude Code 101 y tiene el inglés certificado en nivel B1. Su título es de Analista de Sistemas (2024).",
+      a: "Hizo Claude Academy: Claude Code 101 y tiene el inglés certificado por Hilet en nivel B1. Su título es de Analista de Sistemas (2024).",
     },
     en: {
       q: "Does he have certifications or courses?",
       k: ["certification", "certificate", "courses", "claude+academy", "training"],
-      a: "He took Claude Academy: Claude Code 101 and holds a B1 English certificate. His degree is Systems Analyst (2024).",
+      a: "He took Claude Academy: Claude Code 101 and holds a B1 English certificate from Hilet. His degree is Systems Analyst (2024).",
     },
   },
 
@@ -1041,12 +1041,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿El sitio está en inglés?",
       k: ["en+ingles", "version+en+ingles", "traducido", "cambiar+de+idioma"],
-      a: "Sí: el sitio está completo en español e inglés, y también los casos de estudio. El idioma se cambia desde el encabezado. Franco tiene inglés intermedio (B1 certificado).",
+      a: "Sí: el sitio está completo en español e inglés, y también los casos de estudio. El idioma se cambia desde el encabezado. Franco tiene inglés intermedio (B1 certificado por Hilet).",
     },
     en: {
       q: "Is the site available in English?",
       k: ["in+english", "english+version", "translated", "change+language"],
-      a: "Yes: the whole site is in Spanish and English, including the case studies. The language is switched from the header. Franco has intermediate English (B1 certified).",
+      a: "Yes: the whole site is in Spanish and English, including the case studies. The language is switched from the header. Franco has intermediate English (B1 certified by Hilet).",
     },
   },
   {
