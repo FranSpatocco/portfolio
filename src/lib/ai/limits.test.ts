@@ -77,6 +77,12 @@ describe("visitorKey", () => {
     expect(key).toBe(visitorKey("203.0.113.7"));
     expect(key).not.toBe(visitorKey("203.0.113.8"));
   });
+
+  it("con sal da otra clave, y cambia si cambia la sal", () => {
+    const plain = visitorKey("203.0.113.7", "");
+    expect(visitorKey("203.0.113.7", "sal-a")).not.toBe(plain);
+    expect(visitorKey("203.0.113.7", "sal-a")).not.toBe(visitorKey("203.0.113.7", "sal-b"));
+  });
 });
 
 describe("secondsUntilNextDay", () => {

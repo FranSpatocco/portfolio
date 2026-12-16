@@ -97,9 +97,13 @@ export const dayKey = (date = new Date()) => date.toISOString().slice(0, 10);
 export const secondsUntilNextDay = (date = new Date()) =>
   Math.max(1, Math.ceil((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1) - date.getTime()) / 1000));
 
-/** La IP no se guarda tal cual: sólo un hash corto para poder contar. */
-export function visitorKey(ip: string): string {
-  return createHash("sha256").update(ip).digest("hex").slice(0, 16);
+/**
+ * La IP no se guarda tal cual: sólo un hash corto para poder contar. Con
+ * IP_HASH_SALT (secreto, sólo servidor) el hash no se puede revertir probando
+ * todas las IPv4; sin ella sigue funcionando, pero sin esa protección.
+ */
+export function visitorKey(ip: string, salt = process.env.IP_HASH_SALT ?? ""): string {
+  return createHash("sha256").update(`${salt}${ip}`).digest("hex").slice(0, 16);
 }
 
 /** Descuenta un uso del visitante y del total diario. */
