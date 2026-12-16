@@ -5,6 +5,7 @@ import SectionHeading from "./SectionHeading";
 
 const paragraphs = ["intro", "industry", "ai", "looking"] as const;
 // Formación va última y a lo ancho: es el dato más largo
+const steps = [0, 1, 2, 3] as const;
 const facts = ["status", "mode", "location", "interests", "education"] as const;
 
 export default function About() {
@@ -52,6 +53,29 @@ export default function About() {
               ))}
             </ul>
           </div>
+        </div>
+      </Reveal>
+
+      <Reveal className="mt-4 md:mt-6">
+        <div id="how-i-work" className="card scroll-mt-24 p-6 md:p-9">
+          <p className="label">{t("howIWork.label")}</p>
+          <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] md:text-2xl">{t("howIWork.title")}</h3>
+          <ol className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
+            {steps.map((n) => (
+              <li
+                key={n}
+                className="flex gap-4 rounded-[1.125rem] border border-line bg-inset p-4 text-[0.9375rem] leading-normal text-muted"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border-strong bg-raised font-mono text-xs text-fg"
+                >
+                  {n + 1}
+                </span>
+                <span>{t(`howIWork.steps.${n}`)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </Reveal>
     </section>

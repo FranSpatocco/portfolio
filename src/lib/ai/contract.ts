@@ -7,7 +7,7 @@ export const ASK_MAX_LENGTH = 280;
 export const ASK_LANGS = ["es", "en"] as const;
 
 // Secciones del sitio que puede citar una respuesta, además de los proyectos
-export const SECTION_SOURCES = ["about", "stack", "availability"] as const;
+export const SECTION_SOURCES = ["about", "work", "stack", "availability"] as const;
 
 export type SourceId = Project["slug"] | (typeof SECTION_SOURCES)[number];
 

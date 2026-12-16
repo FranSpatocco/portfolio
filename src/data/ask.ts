@@ -13,6 +13,7 @@ export const chips = [
 // A dónde lleva cada fuente que no es un proyecto
 export const sectionHref = {
   about: "#about",
+  work: "#how-i-work",
   stack: "#about",
   availability: "#contact",
 } as const;

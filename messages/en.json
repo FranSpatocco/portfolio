@@ -64,7 +64,8 @@
     "sources": {
       "about": "About me",
       "stack": "Technologies",
-      "availability": "Contact"
+      "availability": "Contact",
+    "work": "How I work"
     },
     "errors": {
       "invalid": "I couldn't understand the question. Try rephrasing it in a few words.",
@@ -149,6 +150,16 @@
       "education": "Industrial Maintenance technical degree (in progress) · Systems Analyst",
       "interestsLabel": "Interests",
       "interests": "Frontend, applied AI and automation"
+    },
+    "howIWork": {
+      "label": "How I work",
+      "title": "How I approach a new problem",
+      "steps": [
+        "I understand the problem before the tool: what the person using it needs, and how we'll know it's solved.",
+        "I build a small first version that works, and test it on real devices as early as possible.",
+        "I think through what happens when something fails: in Grano, if the AI doesn't respond, the dashboard still builds a rule-based summary.",
+        "I use Claude Code to move faster, but I understand and review every line I ship, and I keep a record of the important decisions in a log (bitacora.txt in the repo)."
+      ]
     },
     "stackTitle": "Technologies I use",
     "label": "Who I am"

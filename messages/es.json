@@ -64,7 +64,8 @@
     "sources": {
       "about": "Sobre mí",
       "stack": "Tecnologías",
-      "availability": "Contacto"
+      "availability": "Contacto",
+    "work": "Cómo trabajo"
     },
     "errors": {
       "invalid": "No pude entender la pregunta. Probá reformularla en pocas palabras.",
@@ -149,6 +150,16 @@
       "education": "Tecnicatura Superior en Mantenimiento Industrial (en curso) · Analista de Sistemas",
       "interestsLabel": "Intereses",
       "interests": "Frontend, IA aplicada y automatización"
+    },
+    "howIWork": {
+      "label": "Cómo trabajo",
+      "title": "Cómo encaro un problema nuevo",
+      "steps": [
+        "Entiendo el problema antes que la herramienta: qué necesita la persona que lo va a usar y cómo sabemos que quedó resuelto.",
+        "Hago una primera versión chica que funcione, y la pruebo en dispositivos reales lo antes posible.",
+        "Pienso qué pasa cuando algo falla: en Grano, si la IA no responde, el panel arma igual un resumen con reglas.",
+        "Uso Claude Code para ir más rápido, pero entiendo y reviso cada línea que subo, y dejo registradas las decisiones importantes en una bitácora (bitacora.txt en el repo)."
+      ]
     },
     "stackTitle": "Tecnologías que uso",
     "label": "Quién soy"

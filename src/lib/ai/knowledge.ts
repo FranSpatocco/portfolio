@@ -65,6 +65,13 @@ export function buildKnowledge(lang: Lang): string {
   }
 
   blocks.push(
+    section("work", m.about.howIWork.label, [
+      m.about.howIWork.title,
+      ...m.about.howIWork.steps.map((step, i) => `${i + 1}. ${step}`),
+    ]),
+  );
+
+  blocks.push(
     section("stack", m.about.stackTitle, [
       `Technologies: ${stack.join(", ")}`,
       ...data.skills.map((s) => `${s.label}: ${s.value}`),
