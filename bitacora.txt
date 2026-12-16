@@ -839,6 +839,18 @@ Lo que aprendí: el banco fijo se responde antes de mirar los topes, así que
   sigue andando con el tope agotado; quedó con test. Si en Vercel está cargada
   AI_GLOBAL_DAILY_CAP, el valor de la variable gana sobre el default.
 
+[16/12/2026] PROBLEMA — Las respuestas de foco y riesgos no se activaban en producción
+Qué es: "¿qué riesgos correría una empresa al contratarlo?" iba a Claude, que
+  contestaba "el sitio no cubre riesgos". Las entradas existían, pero la regla
+  de palabras desconocidas (ver entrada anterior sobre el matcher) las
+  descartaba: "correría", "empresa", "semi-senior" no estaban en su vocabulario.
+Para qué lo usé: v (vocabulario extra) en las entradas focus y risks, ES y EN.
+Lo que aprendí: al endurecer un matcher hay que probar también las preguntas
+  nuevas que tienen que acertar, no sólo las que tienen que fallar. Quedaron
+  como tests las frases reales que fallaron, más sus equivalentes en inglés.
+Nota: la pregunta de riesgos con "semi-senior" ahora va a la respuesta de
+  riesgos (antes de endurecer iba a la de nivel; ahora no).
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

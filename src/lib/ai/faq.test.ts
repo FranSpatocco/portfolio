@@ -148,6 +148,25 @@ describe("saludos, asistente, foco y riesgos", () => {
     expect(ans(q, lang)).toMatch(/menos de un año|less than a year/);
   });
 
+  it.each([
+    ["¿qué riesgos correría una empresa al contratarlo?", /menos de un año/],
+    ["¿qué riesgos reales correría una empresa al contratarlo como Frontend Developer + IA semi-senior?", /menos de un año/],
+    ["¿Por qué debería contratar a alguien que está cursando Mantenimiento Industrial?", /tecnicatura en paralelo/],
+    ["¿por qué contratarlo si estudia Mantenimiento Industrial?", /tecnicatura en paralelo/],
+    ["¿por qué debería contratarlo?", /menos de un año/],
+  ] as const)("el banco responde (ES): %s", (q, re) => {
+    expect(ans(q, "es")).toMatch(re);
+  });
+
+  it.each([
+    ["What risks would a company take by hiring him?", /less than a year/],
+    ["What real risks would a company take hiring him as a mid-level developer?", /less than a year/],
+    ["Why should we hire someone who is studying Industrial Maintenance?", /technical degree alongside/],
+    ["Why hire him if he studies Industrial Maintenance?", /technical degree alongside/],
+  ] as const)("el banco responde (EN): %s", (q, re) => {
+    expect(ans(q, "en")).toMatch(re);
+  });
+
   it("la pregunta de qué estudia sigue yendo a su ficha", () => {
     expect(ans("¿Qué está estudiando ahora?", "es")).toMatch(/Cursa la Tecnicatura/);
   });
@@ -162,11 +181,12 @@ describe("matcher: palabras que la entrada no conoce", () => {
     expect(unknownWords("firebase es de petes", faq.find((e) => e.id === "firebase")!, "es")).toEqual(["petes"]);
   });
 
-  it("una pregunta de riesgos con 'semi-senior' no cae en la respuesta de nivel", () => {
+  it("una pregunta de riesgos con 'semi-senior' va a la respuesta de riesgos, no a la de nivel", () => {
     const q = "¿qué riesgos correría una empresa al contratarlo como semi-senior?";
-    expect(ans(q, "es")).toBeNull(); // va a Claude
-    expect(ans("What risks would a company take hiring him as a mid-level?", "en")).toBeNull();
+    expect(ans(q, "es")).toMatch(/menos de un año/);
+    expect(ans(q, "es")).not.toMatch(/no le asigna un nivel/);
   });
+
 
   it("las preguntas sugeridas del inicio se siguen reconociendo en el banco", () => {
     for (const [lang, m] of [["es", es], ["en", en]] as const) {
