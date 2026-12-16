@@ -42,6 +42,7 @@
     "placeholder": "Preguntá por proyectos, stack o disponibilidad",
     "send": "Preguntar",
     "disclaimer": "Las respuestas libres las genera la API de Claude a partir del contenido de este sitio y pueden tener errores.",
+    "logNotice": "Las preguntas se guardan de forma anónima para mejorar el asistente.",
     "chips": {
       "claude": {
         "q": "¿Qué construyó con la API de Claude?",

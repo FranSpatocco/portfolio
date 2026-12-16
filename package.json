@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "cv": "node cv/build-cv.mjs",
     "og": "node og/build-og.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "stats": "node --env-file-if-exists=.env.local scripts/stats.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

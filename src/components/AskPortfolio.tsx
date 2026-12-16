@@ -277,6 +277,7 @@ export default function AskPortfolio() {
       </div>
 
       <p className="text-center font-mono text-[0.6875rem] leading-snug text-subtle">{t("disclaimer")}</p>
+      <p className="mt-1 text-center font-mono text-[0.6875rem] leading-snug text-subtle">{t("logNotice")}</p>
     </section>
   );
 }

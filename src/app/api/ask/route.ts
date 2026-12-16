@@ -1,9 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
 import { z } from "zod";
 import { AiIncompleteError, AiRefusalError, aiEnabled, askClaude } from "@/lib/ai/ask";
 import type { AskAnswer, AskError } from "@/lib/ai/contract";
 import { answerFromFaq } from "@/lib/ai/faq";
+import { buildEntry, logQuestion } from "@/lib/ai/log";
 import { consumeAsk, getLimiter, secondsUntilNextDay } from "@/lib/ai/limits";
 import { askRequestSchema } from "@/lib/ai/schema";
 
@@ -55,6 +56,15 @@ async function readBody(req: NextRequest): Promise<unknown | "too_large"> {
   }
 }
 
+/** Corre el registro después de responder; nunca puede romper la respuesta. */
+function background(task: () => Promise<void>) {
+  try {
+    after(task);
+  } catch {
+    void task().catch(() => {});
+  }
+}
+
 export async function POST(req: NextRequest) {
   if (!sameOrigin(req)) return fail(403, { error: "invalid" });
 
@@ -66,7 +76,10 @@ export async function POST(req: NextRequest) {
   // Las preguntas más comunes tienen respuesta fija: no cuestan nada, no gastan
   // los topes y siguen funcionando aunque falte la clave o Redis
   const fixed = answerFromFaq(parsed.data.q, parsed.data.lang);
-  if (fixed) return Response.json(fixed, { headers: noStore });
+  if (fixed) {
+    background(() => logQuestion(buildEntry(parsed.data.q, "faq", 0)));
+    return Response.json(fixed, { headers: noStore });
+  }
 
   // Sin clave o sin dónde contar, el asistente se apaga: no se llama a Claude a ciegas
   const limiter = getLimiter();
@@ -84,6 +97,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const result: AskAnswer = await askClaude(parsed.data);
+    // Registro anónimo en segundo plano: si falla, la respuesta sale igual
+    background(() => logQuestion(buildEntry(parsed.data.q, "ai", result.costUsd)));
     return Response.json(result, { headers: noStore });
   } catch (e) {
     const expected =
