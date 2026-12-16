@@ -10,9 +10,9 @@ import {
 } from "./limits";
 
 describe("topes por defecto", () => {
-  it("8 por visitante y 1000 por día en total", () => {
+  it("8 por visitante y 600 por día en total", () => {
     expect(IP_DAILY_LIMIT).toBe(8);
-    expect(GLOBAL_DAILY_CAP).toBe(1000);
+    expect(GLOBAL_DAILY_CAP).toBe(600);
   });
 });
 

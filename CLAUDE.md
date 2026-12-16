@@ -77,7 +77,7 @@ Portfolio de Frontend Developer (React + TypeScript) para conseguir trabajo remo
 ## Variables de entorno (`.env.local`, ver `.env.example`)
 - `NEXT_PUBLIC_SITE_URL` — opcional, sólo con dominio propio; por defecto https://franco-spatocco.vercel.app (canonical, sitemap, Open Graph)
 - `NEXT_PUBLIC_FORMSPREE_ID` — opcional; por defecto el form del portfolio (`xqpajwje`, los mensajes llegan a fspatocco02@gmail.com)
-- `ANTHROPIC_API_KEY` (y `ANTHROPIC_WORKSPACE_ID` si la clave lo pide), `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (o `KV_REST_API_*` del Marketplace), `AI_GLOBAL_DAILY_CAP` (1000), `AI_IP_DAILY_LIMIT` (8), `AI_MODEL` — del asistente; sólo servidor, cargar en Vercel con `--sensitive`
+- `ANTHROPIC_API_KEY` (y `ANTHROPIC_WORKSPACE_ID` si la clave lo pide), `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (o `KV_REST_API_*` del Marketplace), `AI_GLOBAL_DAILY_CAP` (600), `AI_IP_DAILY_LIMIT` (8), `AI_MODEL` — del asistente; sólo servidor, cargar en Vercel con `--sensitive`
 
 ## Integrar un proyecto terminado
 Los 3 proyectos se desarrollan en carpetas y repos aparte (el Dashboard con IA y Laufen —app de running en Flutter, que reemplazó a la PWA con Capacitor— en otras sesiones de Claude Code). Al integrar uno:
