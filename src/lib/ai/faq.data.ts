@@ -615,12 +615,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Qué bases de datos usa?",
       k: ["base+de+datos", "bases+de+datos", "sql", "postgres", "mongo", "redis"],
-      a: "Firebase (Firestore) en el Dashboard con IA y Laufen, y Redis para los contadores de este asistente. El sitio no menciona bases SQL.",
+      a: "Firebase (Firestore) en el Dashboard con IA y Laufen, Redis para los contadores de este asistente, y PostgreSQL en una API propia en desarrollo (Grano API).",
     },
     en: {
       q: "Which databases does he use?",
       k: ["database", "sql", "postgres", "mongo", "redis"],
-      a: "Firebase (Firestore) in the AI dashboard and Laufen, and Redis for this assistant's usage counters. The site does not mention SQL databases.",
+      a: "Firebase (Firestore) in the AI dashboard and Laufen, Redis for this assistant's usage counters, and PostgreSQL in an in-development API of his own (Grano API).",
     },
   },
 

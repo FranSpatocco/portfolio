@@ -23,6 +23,10 @@ export const stack = [
   "Playwright",
 ];
 
+// Lo que estoy aprendiendo: se muestra aparte, para no dar a entender que ya
+// lo uso en producción. PostgreSQL y FastAPI están en una API propia en desarrollo.
+export const learning = ["Python", "FastAPI", "PostgreSQL"];
+
 export const featuredStack = [
   "React",
   "TypeScript",

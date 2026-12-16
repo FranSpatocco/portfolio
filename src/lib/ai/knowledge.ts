@@ -4,7 +4,7 @@ import es from "../../../messages/es.json";
 import en from "../../../messages/en.json";
 import { site } from "@/config/site";
 import { projectCode, projects } from "@/data/projects";
-import { stack } from "@/data/stack";
+import { learning, stack } from "@/data/stack";
 import type { AskRequest } from "./schema";
 
 // Todo lo que el asistente sabe sale de lo que el sitio ya publica
@@ -74,6 +74,7 @@ export function buildKnowledge(lang: Lang): string {
   blocks.push(
     section("stack", m.about.stackTitle, [
       `Technologies: ${stack.join(", ")}`,
+      `${m.about.learningTitle}: ${learning.join(", ")}`,
       ...data.skills.map((s) => `${s.label}: ${s.value}`),
     ]),
   );

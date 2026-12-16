@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { stack } from "@/data/stack";
+import { learning, stack } from "@/data/stack";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -47,6 +47,17 @@ export default function About() {
                 <li
                   key={tech}
                   className="rounded-full border border-border-strong bg-raised px-3 py-1.5"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-6 font-semibold">{t("learningTitle")}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+              {learning.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-dashed border-border-strong px-3 py-1.5 text-muted"
                 >
                   {tech}
                 </li>
