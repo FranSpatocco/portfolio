@@ -69,7 +69,7 @@
     },
     "errors": {
       "invalid": "I couldn't understand the question. Try rephrasing it in a few words.",
-      "rate_limited": "Today's limit of free-form questions has been reached. The suggested questions still work.",
+      "rate_limited": "You've reached your limit of 8 free questions for today. The suggested questions still work, or reach me through the contact form.",
       "global_limit": "The assistant has reached its limit for today. You can use the suggested questions or write to me through the contact form.",
       "unavailable": "The assistant isn't available right now. Try a suggested question or write to Franco from Contact.",
       "network": "Couldn't reach the assistant. Try again or pick a suggested question."

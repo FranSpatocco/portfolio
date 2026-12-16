@@ -901,6 +901,18 @@ Por qué esto y no otra cosa: con 300 el asistente se agotaba antes de fin de
 Lo que aprendí: revisar en Vercel que AI_GLOBAL_DAILY_CAP no esté cargada con
   300 o 150, porque pisaría el default nuevo.
 
+[16/12/2026] DECISIÓN — Mensaje propio para el tope por visitante
+Qué es: el texto de ask.errors.rate_limited (ES y EN) ahora dice "Llegaste a
+  tu límite de 8 preguntas libres por hoy" y manda a las sugeridas o al
+  formulario. El del tope global no cambió.
+Para qué lo usé: messages/es.json, messages/en.json y un test que fija los
+  textos, exige que el número coincida con IP_DAILY_LIMIT y que ambos
+  mensajes sean distintos.
+Por qué esto y no otra cosa: el texto anterior sonaba al límite global; el
+  visitante tiene que saber que es su cupo personal y que vuelve mañana.
+Lo que aprendí: el 8 está escrito en el texto (no hay interpolación), así que
+  el test avisa si cambia AI_IP_DAILY_LIMIT por defecto y el texto queda viejo.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

@@ -69,7 +69,7 @@
     },
     "errors": {
       "invalid": "No pude entender la pregunta. Probá reformularla en pocas palabras.",
-      "rate_limited": "Se alcanzó el límite de preguntas libres por hoy. Las preguntas sugeridas siguen funcionando.",
+      "rate_limited": "Llegaste a tu límite de 8 preguntas libres por hoy. Las preguntas sugeridas siguen funcionando, o escribime por el formulario de contacto.",
       "global_limit": "El asistente llegó a su límite de hoy. Podés usar las preguntas sugeridas o escribirme por el formulario de contacto.",
       "unavailable": "El asistente no está disponible ahora. Probá con una pregunta sugerida o escribile a Franco desde Contacto.",
       "network": "No hubo conexión con el asistente. Probá de nuevo o elegí una pregunta sugerida."
