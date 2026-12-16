@@ -14,5 +14,5 @@ export type SourceId = Project["slug"] | (typeof SECTION_SOURCES)[number];
 // origin "faq": respuesta fija del banco de preguntas frecuentes (sin API)
 // costUsd: costo de la respuesta en dólares (0 si es del banco; ausente si no hay precio verificado)
 export type AskAnswer = { answer: string; sources: SourceId[]; origin?: "faq"; costUsd?: number };
-export type AskErrorCode = "invalid" | "rate_limited" | "unavailable";
+export type AskErrorCode = "invalid" | "rate_limited" | "global_limit" | "unavailable";
 export type AskError = { error: AskErrorCode };

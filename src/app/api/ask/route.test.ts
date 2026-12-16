@@ -72,6 +72,30 @@ describe("POST /api/ask", () => {
     expect(askClaude).not.toHaveBeenCalled();
   });
 
+  it("al llegar al tope global responde 429 con un código propio y no llama a Claude", async () => {
+    consumeAsk.mockResolvedValue("global_limit");
+    const res = await POST(request(valid));
+    expect(res.status).toBe(429);
+    expect(res.headers.get("Retry-After")).toBe("3600");
+    expect(await res.json()).toEqual({ error: "global_limit" });
+    expect(askClaude).not.toHaveBeenCalled();
+  });
+
+  it("con el tope global alcanzado, el banco fijo sigue respondiendo (ES y EN)", async () => {
+    consumeAsk.mockResolvedValue("global_limit");
+    for (const body of [
+      { q: "¿Está disponible para trabajar?", lang: "es" },
+      { q: "Is he available to work?", lang: "en" },
+      { q: "hola", lang: "es" },
+    ]) {
+      const res = await POST(request(body));
+      expect(res.status).toBe(200);
+      expect((await res.json()).origin).toBe("faq");
+    }
+    expect(consumeAsk).not.toHaveBeenCalled();
+    expect(askClaude).not.toHaveBeenCalled();
+  });
+
   it("devuelve la respuesta del modelo", async () => {
     askClaude.mockResolvedValue({ answer: "React y TypeScript.", sources: ["stack"] });
     const res = await POST(request(valid, { Origin: "http://localhost:3000" }));

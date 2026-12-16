@@ -828,12 +828,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Cuánto cuesta cada pregunta al asistente?",
       k: ["cuanto+cuesta+cada", "cuanto+cuesta+una+pregunta", "costo+por+pregunta", "cuanto+gasta", "es+caro"],
-      a: "Muy poco: las preguntas frecuentes, como esta, se responden sin llamar a la API (costo cero). Las libres usan un modelo Haiku de Claude con el contenido del sitio en caché, respuestas cortas y topes: 8 por visitante y 150 por día en total.",
+      a: "Muy poco: las preguntas frecuentes, como esta, se responden sin llamar a la API (costo cero). Las libres usan un modelo Haiku de Claude con el contenido del sitio en caché, respuestas cortas y topes: 8 por visitante y 300 por día en total.",
     },
     en: {
       q: "How much does each question to the assistant cost?",
       k: ["how+much+does+each", "how+much+is+a+question", "cost+per+question", "how+much+does+it+cost+to+ask", "is+it+expensive"],
-      a: "Very little: frequent questions, like this one, are answered without calling the API (zero cost). Free questions use a Claude Haiku model with the site's content cached, short answers and caps: 8 per visitor and 150 per day overall.",
+      a: "Very little: frequent questions, like this one, are answered without calling the API (zero cost). Free questions use a Claude Haiku model with the site's content cached, short answers and caps: 8 per visitor and 300 per day overall.",
     },
   },
   {

@@ -88,7 +88,9 @@ export async function POST(req: NextRequest) {
   try {
     const limit = await consumeAsk(limiter, clientIp(req));
     if (limit !== "ok") {
-      return fail(429, { error: "rate_limited" }, { "Retry-After": String(secondsUntilNextDay()) });
+      // Dos mensajes distintos: el del visitante (8 por día) y el del asistente entero (tope global)
+      const error = limit === "global_limit" ? "global_limit" : "rate_limited";
+      return fail(429, { error }, { "Retry-After": String(secondsUntilNextDay()) });
     }
   } catch (e) {
     console.error("Error en los topes de uso:", e instanceof Error ? e.message : e);

@@ -9,6 +9,13 @@ import {
   visitorKey,
 } from "./limits";
 
+describe("topes por defecto", () => {
+  it("8 por visitante y 300 por día en total", () => {
+    expect(IP_DAILY_LIMIT).toBe(8);
+    expect(GLOBAL_DAILY_CAP).toBe(300);
+  });
+});
+
 describe("memoryLimiter", () => {
   it("frena a un visitante al superar su tope diario", async () => {
     const l = memoryLimiter();

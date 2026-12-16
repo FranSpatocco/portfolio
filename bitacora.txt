@@ -826,6 +826,19 @@ Lo que aprendí: un matcher conservador se prueba con las preguntas reales
   del banco. Efecto colateral aceptado: "¿Qué hizo en Laufen?" y las
   preguntas con una palabra rara ahora van a Claude (cuesta centavos).
 
+[16/12/2026] DECISIÓN — Tope global del asistente de 150 a 300 por día
+Qué es: AI_GLOBAL_DAILY_CAP por defecto pasa a 300; el tope por visitante
+  sigue en 8. Antes, al llegar al tope global el usuario veía el mismo
+  mensaje que al pasar su tope personal.
+Para qué lo usé: limits.ts, route.ts y un código propio "global_limit" con su
+  texto en ES y EN ("El asistente llegó a su límite de hoy...").
+Por qué esto y no otra cosa: son dos situaciones distintas (la del visitante
+  se resuelve volviendo mañana; la global no depende de él) y el mensaje tiene
+  que decir adónde ir: preguntas sugeridas o formulario.
+Lo que aprendí: el banco fijo se responde antes de mirar los topes, así que
+  sigue andando con el tope agotado; quedó con test. Si en Vercel está cargada
+  AI_GLOBAL_DAILY_CAP, el valor de la variable gana sobre el default.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
