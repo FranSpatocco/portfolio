@@ -42,7 +42,7 @@ export const cv = {
         ],
         stack: "Next.js, TypeScript, Firebase, API de Claude",
         bullets: [
-          "En uso en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente). La demo pública usa datos de ejemplo.",
+          "Panel de ventas, stock y pedidos con alertas de stock bajo y mapa de horas pico. En uso en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente); demo pública con datos de ejemplo.",
           "Resumen semanal generado con la API de Claude desde el servidor, con validación de la respuesta (Zod), caché, límites de uso y un plan B por reglas si la IA falla.",
           "Hecho con Claude Code (CLAUDE.md, servidores MCP como context7) y Playwright para verificar en el navegador.",
           "Tests con Vitest, CSP, 100 de accesibilidad en Lighthouse; CI con GitHub Actions y deploy en Vercel.",
@@ -113,7 +113,7 @@ export const cv = {
       {
         label: "Backend y herramientas",
         value:
-          "Node.js, integración de APIs REST, Firebase, Flutter, Git, GitHub Actions, Vercel, Vitest, Playwright.",
+          "Node.js, integración de APIs REST, Firebase, Flutter, Git, GitHub Actions, Vercel, Vitest, Playwright. Aprendiendo: Python, FastAPI, PostgreSQL.",
       },
     ],
     languages: [
@@ -151,8 +151,8 @@ export const cv = {
         ],
         stack: "Next.js, TypeScript, Firebase, Claude API",
         bullets: [
-          "In use at a coffee shop in Mar del Plata (name changed at the client's request). The public demo uses sample data.",
-          "Weekly AI summary generated server-side with the Claude API: output validated with Zod, caching, usage limits and a rule-based fallback if the model fails.",
+          "Sales, stock and orders dashboard with low-stock alerts and peak-hours map. In use at a Mar del Plata coffee shop (name changed at client's request); public demo with sample data.",
+          "Weekly AI summary via Claude API, server-side: Zod validation, caching, usage limits, rule-based fallback.",
           "Built with Claude Code (CLAUDE.md, MCP servers like context7) and Playwright for browser checks.",
           "Vitest tests, CSP, 100 Lighthouse accessibility; CI with GitHub Actions, deployed on Vercel.",
         ],
@@ -175,7 +175,7 @@ export const cv = {
         links: [contact.site, { href: "https://github.com/FranSpatocco/portfolio", text: "source" }],
         stack: "Next.js, TypeScript, Tailwind CSS, Claude API",
         bullets: [
-          "Bilingual (ES/EN) static site with technical SEO and continuous deploy, plus an AI assistant (Claude API, Zod-validated output, Redis usage caps) that answers about my profile citing sources, at under US$ 0.001 per answer.",
+          "Bilingual static site with technical SEO and an AI assistant (Claude API, Zod, Redis caps) citing sources.",
         ],
       },
     ],
@@ -212,7 +212,7 @@ export const cv = {
       {
         label: "AI",
         value:
-          "Claude API, Claude Code, MCP, prompt engineering, structured output validation (Zod), AI-assisted development.",
+          "Claude API, Claude Code, MCP, prompt engineering, Zod output validation, AI-assisted development.",
       },
       {
         label: "Front-end",
@@ -220,7 +220,8 @@ export const cv = {
       },
       {
         label: "Back-end & tools",
-        value: "Node.js, REST API integration, Firebase, Flutter, Git, GitHub Actions, Vercel, Vitest, Playwright.",
+        value:
+          "Node.js, REST API integration, Firebase, Flutter, Git, GitHub Actions, Vercel, Vitest, Playwright. Learning: Python, FastAPI, PostgreSQL.",
       },
     ],
     languages: [

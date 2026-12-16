@@ -878,6 +878,19 @@ Consistencia con el sitio revisada: Python, FastAPI y PostgreSQL no figuran
 Se probó una fila "Aprendiendo ahora: Python, FastAPI, PostgreSQL" en
   Aptitudes: no entra en una página, así que no se agregó.
 
+[16/12/2026] DECISIÓN — CV: viñeta única de Grano y "Aprendiendo" en Aptitudes
+Qué es: la viñeta de Grano junta qué hace, el uso real y la demo con datos de
+  ejemplo; la fila "Backend y herramientas" / "Back-end & tools" termina con
+  "Aprendiendo: Python, FastAPI, PostgreSQL." / "Learning: …" (no es fila nueva).
+Problema: el CV en inglés se pasaba a 2 páginas. Medido con el HTML en modo
+  impresión (680 px de ancho, 273 mm útiles = 1032 px): ES 1017 px (entra),
+  EN 1065 px. Se recuperaron líneas acortando redacción, sin sacar datos:
+  viñeta semanal de Grano, fila "AI" y viñeta del portfolio. En esta última
+  el CV en inglés perdió "under US$ 0.001 per answer" (el sitio y el CV en
+  español lo conservan). El margen de la página sigue en 12 mm.
+Lo que aprendí: capturar el CV a 794 px engaña (no es el ancho real de
+  impresión); para revisar el layout hay que usar 680 px.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
