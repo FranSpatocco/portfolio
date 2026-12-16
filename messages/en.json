@@ -185,13 +185,16 @@
     "send": "Send",
     "sending": "Sending…",
     "success": "Thanks! I'll get back to you soon.",
-    "error": "The message couldn't be sent. Try again or email me directly.",
-    "notConfigured": "The form isn't set up yet. Please email me instead.",
+    "error": "The message couldn't be sent. Try again or message me on LinkedIn.",
+    "notConfigured": "The form isn't set up yet. Please message me on LinkedIn instead.",
     "channels": {
       "email": "Email",
       "linkedin": "LinkedIn",
       "github": "GitHub"
     },
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "copyError": "Couldn't copy",
     "emailSubject": "New message from the portfolio",
     "label": "Get in touch"
   },

@@ -21,6 +21,12 @@ describe("buildKnowledge", () => {
     expect(text).not.toContain("223 687");
   });
 
+  it.each(["es", "en"] as const)("no incluye el email ni un mailto (%s)", (lang) => {
+    const text = buildKnowledge(lang);
+    expect(text).not.toMatch(/@|mailto:/);
+    expect(text).toMatch(/linkedin\.com/);
+  });
+
   it("trae el stack de cada proyecto publicado", () => {
     const text = buildKnowledge("en");
     for (const p of projects) expect(text).toContain(p.stack[0]);

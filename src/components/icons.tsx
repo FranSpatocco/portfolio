@@ -89,6 +89,12 @@ export const Mail = (p: Props) => (
   </Icon>
 );
 
+export const Check = (p: Props) => (
+  <Icon {...p}>
+    <path d="M4 12.5l5 5L20 6.5" />
+  </Icon>
+);
+
 export const Sun = (p: Props) => (
   <Icon {...p}>
     <circle cx="12" cy="12" r="4" />

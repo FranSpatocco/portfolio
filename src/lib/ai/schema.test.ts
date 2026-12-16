@@ -41,6 +41,12 @@ describe("sanitizeAnswer", () => {
     expect(r.sources).toEqual(["about", "stack", "availability"]);
   });
 
+  it("tapa cualquier email que el modelo escriba", () => {
+    const r = sanitizeAnswer({ answer: "Escribile a franco.dev+x@example.com o por LinkedIn.", sources: [] });
+    expect(r.answer).not.toContain("@");
+    expect(r.answer).toContain("LinkedIn");
+  });
+
   it("recorta la respuesta y los espacios", () => {
     const r = sanitizeAnswer({ answer: `  ${"x".repeat(2000)}  `, sources: [] });
     expect(r.answer).toHaveLength(900);

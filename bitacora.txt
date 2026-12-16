@@ -781,6 +781,19 @@ Por qué esto y no otra cosa: las letras del SVG van convertidas a trazos
   (con opentype.js, fuera del repo), así no dependen de que el visitante
   tenga la fuente. El apple-icon va sin esquinas redondeadas: iOS las aplica.
 
+[16/12/2026] DECISIÓN — Email fuera del HTML (anti-spam)
+Qué es: se sacó el email en texto plano y todos los mailto: del sitio. En su
+  lugar, un botón "Copiar email" (CopyEmail.tsx) que arma la dirección en JS
+  recién al hacer clic y avisa "¡Copiado!".
+Para qué lo usé: Contact.tsx; site.ts guarda usuario y dominio por separado.
+  Las vías principales quedan el formulario (Formspree) y LinkedIn.
+Por qué esto y no otra cosa: un bot que rastrea el HTML no ve la dirección.
+  El asistente tampoco la escribe: se sacó del contexto y de la respuesta
+  fija de "Contacto", el prompt le prohíbe darla y sanitizeAnswer tapa
+  cualquier email que el modelo escriba igual.
+Nota: el CV en PDF (cv/cv-data.mjs) sigue llevando el email, a propósito:
+  es un documento que se descarga y se manda a mano.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

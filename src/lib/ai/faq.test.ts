@@ -34,6 +34,15 @@ describe("banco de preguntas frecuentes", () => {
     }
   });
 
+  it("ninguna respuesta escribe un email: derivan al formulario o a LinkedIn", () => {
+    for (const entry of faq) {
+      for (const lang of LANGS) expect(entry[lang].a, entry.id).not.toMatch(/@|mailto:/);
+    }
+    for (const lang of LANGS) {
+      expect(answerFromFaq(faq.find((e) => e.id === "contact")![lang].q, lang)?.answer).toMatch(/LinkedIn/);
+    }
+  });
+
   it("no promete cifras que el sitio no publica", () => {
     // Las únicas cifras del banco son las que ya muestra el sitio
     const text = faq.map((e) => `${e.es.a} ${e.en.a}`).join(" ");

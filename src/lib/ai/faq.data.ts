@@ -147,12 +147,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Cómo lo contacto?",
       k: ["contacto", "contactar", "contactarlo", "comunicar", "mail", "email", "correo", "linkedin", "entrevista"],
-      a: "Desde la sección Contacto del sitio: formulario, email (fspatocco02@gmail.com), LinkedIn y GitHub.",
+      a: "Desde la sección Contacto del sitio: el formulario o LinkedIn son las vías principales (también está GitHub). El email no se publica: el sitio tiene un botón para copiarlo.",
     },
     en: {
       q: "How can I contact him?",
       k: ["contact", "reach+him", "get+in+touch", "email", "linkedin", "interview", "schedule+a+call"],
-      a: "From the Contact section of the site: form, email (fspatocco02@gmail.com), LinkedIn and GitHub.",
+      a: "From the Contact section of the site: the form or LinkedIn are the main channels (GitHub is there too). The email address is not published: the site has a button to copy it.",
     },
   },
 

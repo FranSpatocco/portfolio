@@ -33,9 +33,12 @@ export const modelAnswerSchema = z.object({
 const MAX_ANSWER_LENGTH = 900;
 const MAX_SOURCES = 3;
 
+/** Direcciones de email: el asistente no las publica (se tapan si el modelo igual las escribe). */
+const EMAIL_RE = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+
 /** Limpia lo que devolvió el modelo: largo acotado, fuentes únicas y conocidas. */
 export function sanitizeAnswer(raw: z.infer<typeof modelAnswerSchema>): AskAnswer {
-  const answer = raw.answer.trim().slice(0, MAX_ANSWER_LENGTH);
+  const answer = raw.answer.replace(EMAIL_RE, "[email]").trim().slice(0, MAX_ANSWER_LENGTH);
   const known = new Set<string>(SOURCE_IDS);
   const sources = [...new Set(raw.sources)].filter((s) => known.has(s)).slice(0, MAX_SOURCES);
   return { answer, sources };

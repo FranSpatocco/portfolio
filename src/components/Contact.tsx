@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/config/site";
 import ContactForm from "./ContactForm";
-import { ArrowUpRight, GitHub, LinkedIn, Mail } from "./icons";
+import CopyEmail from "./CopyEmail";
+import { ArrowUpRight, GitHub, LinkedIn } from "./icons";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -18,7 +19,6 @@ export default function Contact() {
   const t = useTranslations("contact");
 
   const channels = [
-    { key: "email", href: `mailto:${site.email}`, text: site.email, Icon: Mail, external: false },
     { key: "linkedin", href: site.linkedin, text: handle(site.linkedin), Icon: LinkedIn, external: true },
     { key: "github", href: site.github, text: handle(site.github), Icon: GitHub, external: true },
   ] as const;
@@ -60,6 +60,9 @@ export default function Contact() {
               </a>
             </li>
           ))}
+          <li>
+            <CopyEmail />
+          </li>
         </ul>
         <div className="lg:col-span-7">
           <ContactForm />

@@ -185,13 +185,16 @@
     "send": "Enviar",
     "sending": "Enviando…",
     "success": "¡Gracias! Te respondo a la brevedad.",
-    "error": "No se pudo enviar el mensaje. Probá de nuevo o escribime por email.",
-    "notConfigured": "El formulario todavía no está configurado. Escribime por email.",
+    "error": "No se pudo enviar el mensaje. Probá de nuevo o escribime por LinkedIn.",
+    "notConfigured": "El formulario todavía no está configurado. Escribime por LinkedIn.",
     "channels": {
       "email": "Email",
       "linkedin": "LinkedIn",
       "github": "GitHub"
     },
+    "copyEmail": "Copiar email",
+    "copied": "¡Copiado!",
+    "copyError": "No se pudo copiar",
     "emailSubject": "Nuevo mensaje desde el portfolio",
     "label": "Escribime"
   },
