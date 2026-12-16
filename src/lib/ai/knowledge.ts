@@ -16,7 +16,7 @@ type Lang = AskRequest["lang"];
 
 const messages = { es, en } as const;
 
-type CaseStudy = { title: string; summary: string; problem: string; decisions: string; result: string };
+type CaseStudy = { title: string; summary: string; usage?: string; problem: string; decisions: string; result: string };
 
 function section(id: string, title: string, body: string[]) {
   return [`<source id="${id}" title="${title}">`, ...body, "</source>"].join("\n");
@@ -57,6 +57,7 @@ export function buildKnowledge(lang: Lang): string {
         project.demoUrl ? `Demo: ${project.demoUrl}` : "",
         project.repoUrl ? `Code: ${project.repoUrl}` : "",
         `Summary: ${item.summary}`,
+        item.usage ? `Real-world use: ${item.usage}` : "",
         `Problem: ${item.problem}`,
         `Decisions: ${item.decisions}`,
         `Result: ${item.result}`,

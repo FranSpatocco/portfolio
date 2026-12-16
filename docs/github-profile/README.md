@@ -19,7 +19,7 @@ _Front-end developer + AI (React, TypeScript, Next.js, Flutter). I build web app
     <td colspan="2">
       <a href="https://grano-co-dashboard.vercel.app"><img src="assets/grano.webp" alt="Panel de Grano & Co. con KPIs de ventas, evolución semanal y ventas por categoría"></a>
       <h3>Grano &amp; Co. · dashboard con IA</h3>
-      Panel de gestión de una cafetería (ficticia, datos simulados): ventas, pedidos y stock en una pantalla, con un resumen semanal escrito por la API de Claude.<br>
+      Panel de gestión en uso en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente; la demo pública usa datos de ejemplo): ventas, pedidos y stock en una pantalla, con un resumen semanal escrito por la API de Claude.<br>
       <sub>Next.js · TypeScript · Firebase · TanStack Query · Recharts · API de Claude</sub><br>
       <a href="https://grano-co-dashboard.vercel.app"><b>Ver demo</b></a> · <a href="https://github.com/FranSpatocco/grano-co-dashboard">Código</a>
     </td>

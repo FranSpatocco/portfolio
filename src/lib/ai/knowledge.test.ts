@@ -27,6 +27,15 @@ describe("buildKnowledge", () => {
     expect(text).toMatch(/linkedin\.com/);
   });
 
+  it("Grano figura en uso real y la demo con datos de ejemplo (ES y EN)", () => {
+    expect(buildKnowledge("es")).toContain("En uso en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente). La demo pública usa datos de ejemplo.");
+    expect(buildKnowledge("en")).toContain("In use at a coffee shop in Mar del Plata (name changed at the client's request). The public demo uses sample data.");
+  });
+
+  it.each(["es", "en"] as const)("nada llama ficticio o simulado a Grano (%s)", (lang) => {
+    expect(buildKnowledge(lang)).not.toMatch(/fictici|ficticio|fictional|simulad|simulated/i);
+  });
+
   it("trae el stack de cada proyecto publicado", () => {
     const text = buildKnowledge("en");
     for (const p of projects) expect(text).toContain(p.stack[0]);

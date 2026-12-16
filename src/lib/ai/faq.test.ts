@@ -45,6 +45,16 @@ describe("banco de preguntas frecuentes", () => {
     }
   });
 
+  it("ninguna respuesta llama ficticio o simulado a Grano; la de riesgos y la de Grano hablan de uso real", () => {
+    const text = faq.map((e) => `${e.es.a} ${e.en.a}`).join(" ");
+    expect(text).not.toMatch(/fictici|ficticio|fictional|simulad|simulated/i);
+    const byId = (id: string) => faq.find((e) => e.id === id)!;
+    expect(byId("risks").es.a).toMatch(/cliente real usando Grano\.$/);
+    expect(byId("risks").en.a).toMatch(/real client using Grano\.$/);
+    expect(byId("grano").es.a).toMatch(/En uso en una cafetería de Mar del Plata/);
+    expect(byId("grano").en.a).toMatch(/In use at a coffee shop in Mar del Plata/);
+  });
+
   it("no promete cifras que el sitio no publica", () => {
     // Las únicas cifras del banco son las que ya muestra el sitio
     const text = faq.map((e) => `${e.es.a} ${e.en.a}`).join(" ");

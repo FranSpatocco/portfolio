@@ -55,6 +55,11 @@ export default function Projects() {
               <p className="text-[0.9375rem] leading-relaxed text-muted">
                 {t(`items.${project.slug}.summary`)}
               </p>
+              {t.has(`items.${project.slug}.usage`) && (
+                <p className="text-[0.8125rem] leading-relaxed text-muted">
+                  {t(`items.${project.slug}.usage`)}
+                </p>
+              )}
               <p className="text-[0.8125rem] text-subtle">{project.stack.join(" · ")}</p>
               <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-2">
                 <Link

@@ -851,6 +851,18 @@ Lo que aprendí: al endurecer un matcher hay que probar también las preguntas
 Nota: la pregunta de riesgos con "semi-senior" ahora va a la respuesta de
   riesgos (antes de endurecer iba a la de nivel; ahora no).
 
+[16/12/2026] DECISIÓN — Grano & Co. figura en uso real, con demo de datos de ejemplo
+Qué es: Grano & Co. está en uso en una cafetería de Mar del Plata (nombre
+  cambiado a pedido del dueño); la demo pública usa datos de ejemplo.
+Para qué lo usé: clave projects.items.ai-dashboard.usage (ES/EN), mostrada en
+  la tarjeta y en el caso de estudio y pasada al asistente en su fuente del
+  proyecto; la respuesta fija de Grano y la de riesgos lo mencionan.
+  Se corrigió "ficticia, datos simulados" en docs/github-profile/README.md.
+Por qué esto y no otra cosa: antes el sitio y el README de Grano decían lo
+  contrario. No se agregaron métricas, tiempos de uso ni resultados: sólo lo
+  que se puede afirmar. El CV en PDF no menciona el uso y no se tocó.
+Test: ni el asistente ni el banco pueden volver a decir "ficticio/simulado".
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

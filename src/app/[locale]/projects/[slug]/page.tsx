@@ -101,6 +101,7 @@ export default async function CaseStudyPage({
           <p className="max-w-[40rem] text-[1.0625rem] leading-relaxed text-muted">
             {tp("summary")}
           </p>
+          {tp.has("usage") && <p className="max-w-[40rem] text-[0.9375rem] text-muted">{tp("usage")}</p>}
         </header>
 
         <dl className="card grid grid-cols-2 content-start gap-2.5 p-2.5 md:p-3 lg:col-span-4">

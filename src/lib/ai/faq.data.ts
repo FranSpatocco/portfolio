@@ -888,12 +888,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿De qué trata el Dashboard con IA?",
       k: ["grano", "dashboard", "panel", "cafeteria"],
-      a: "Un panel para una cafetería de especialidad: ventas, pedidos y stock en una pantalla, con alertas de stock bajo, mapa de horas pico y un resumen semanal escrito por Claude que aparece como un ticket que se imprime.",
+      a: "Un panel para una cafetería de especialidad: ventas, pedidos y stock en una pantalla, con alertas de stock bajo, mapa de horas pico y un resumen semanal escrito por Claude que aparece como un ticket que se imprime. En uso en una cafetería de Mar del Plata (nombre cambiado a pedido del cliente). La demo pública usa datos de ejemplo.",
     },
     en: {
       q: "What is the AI dashboard about?",
       k: ["grano", "dashboard", "panel", "coffee"],
-      a: "A panel for a specialty coffee shop: sales, orders and stock on one screen, with low-stock alerts, a peak-hours map and a weekly summary written by Claude that appears as a printed ticket.",
+      a: "A panel for a specialty coffee shop: sales, orders and stock on one screen, with low-stock alerts, a peak-hours map and a weekly summary written by Claude that appears as a printed ticket. In use at a coffee shop in Mar del Plata (name changed at the client's request). The public demo uses sample data.",
     },
   },
   {
@@ -1133,13 +1133,13 @@ export const faq: FaqEntry[] = [
       q: "¿Qué riesgos tiene contratarlo?",
       k: ["riesgo", "puntos+debiles", "punto+debil", "debilidad", "desventaja", "por+que+contratar", "por+que+deberia+contratar"],
       v: ["empresa", "empresas", "correria", "correr", "reales", "real", "frontend", "developer", "ia", "semi", "senior", "junior"],
-      a: "Tiene menos de un año de experiencia profesional en IT. Lo compensa con proyectos en producción, código público para revisar y demos que se pueden probar sin registrarse.",
+      a: "Tiene menos de un año de experiencia profesional en IT. Lo compensa con proyectos en producción, código público para revisar, demos que se pueden probar sin registrarse y un cliente real usando Grano.",
     },
     en: {
       q: "What are the risks of hiring him?",
       k: ["risk", "weak+points", "weak+point", "weakness", "drawback", "downside", "why+hire", "why+should+we+hire", "why+should+i+hire"],
       v: ["company", "companies", "take", "real", "realistic", "frontend", "developer", "ai", "mid", "level", "senior", "junior", "hiring"],
-      a: "He has less than a year of professional IT experience. He makes up for it with projects in production, public code to review and demos you can try without signing up.",
+      a: "He has less than a year of professional IT experience. He makes up for it with projects in production, public code to review, demos you can try without signing up and a real client using Grano.",
     },
   },
   {
