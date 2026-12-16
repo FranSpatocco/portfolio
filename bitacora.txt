@@ -927,6 +927,13 @@ Lo que aprendí: no hay bucle propio; el SDK reintenta una sola vez (maxRetries
   1) y la ruta no vuelve a llamar. Sin Retry-After: no se sabe cuándo se
   libera un límite de gasto. Tests con Anthropic.APIError.generate.
 
+[16/12/2026] DECISIÓN — El default del tope global queda en 600
+Qué es: se revirtió el cambio a 1000 (deb79e8). Los 1000 de hoy salen sólo de
+  la variable AI_GLOBAL_DAILY_CAP cargada en Vercel, que se borra mañana.
+Por qué esto y no otra cosa: un valor temporal va en la variable de entorno,
+  no en el código; si no, al borrarla el default sería 1000 y no 600.
+Lo que aprendí: confirmar antes de publicar cuando el pedido es ambiguo.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
