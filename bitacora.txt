@@ -927,6 +927,12 @@ Lo que aprendí: no hay bucle propio; el SDK reintenta una sola vez (maxRetries
   1) y la ruta no vuelve a llamar. Sin Retry-After: no se sabe cuándo se
   libera un límite de gasto. Tests con Anthropic.APIError.generate.
 
+[16/12/2026] DECISIÓN — Tope global del asistente de 600 a 1000 por día
+Qué es: AI_GLOBAL_DAILY_CAP por defecto pasa a 1000; por visitante sigue en 8.
+Para qué lo usé: limits.ts, .env.example, CLAUDE.md, banco fijo (ES y EN) y test.
+Por qué esto y no otra cosa: pedido de Franco; cada pregunta libre cuesta centavos.
+Lo que aprendí: si AI_GLOBAL_DAILY_CAP está cargada en Vercel, pisa este default.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

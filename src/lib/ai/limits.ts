@@ -10,7 +10,7 @@ import { Redis } from "@upstash/redis";
 // desarrollo se usa un contador en memoria.
 
 export const IP_DAILY_LIMIT = Number(process.env.AI_IP_DAILY_LIMIT ?? 8);
-export const GLOBAL_DAILY_CAP = Number(process.env.AI_GLOBAL_DAILY_CAP ?? 600);
+export const GLOBAL_DAILY_CAP = Number(process.env.AI_GLOBAL_DAILY_CAP ?? 1000);
 
 const DAY_SECONDS = 60 * 60 * 25;
 
