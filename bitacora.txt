@@ -934,6 +934,25 @@ Por qué esto y no otra cosa: un valor temporal va en la variable de entorno,
   no en el código; si no, al borrarla el default sería 1000 y no 600.
 Lo que aprendí: confirmar antes de publicar cuando el pedido es ambiguo.
 
+[21/12/2026] DECISIÓN — El asistente con IA entra al CV como primer ítem de la experiencia freelance
+Qué es: se sumó el asistente en producción (433 preguntas en las primeras
+  24 h, 17% desde el banco de respuestas fijas, US$0,0002 por respuesta con
+  Claude, 38 intentos de prompt injection o fuera de tema sin salirse del
+  rol) como primer bullet de "Desarrollador Frontend freelance" en los CV
+  ES y EN (cv/cv-data.mjs). Commit d3c44e0.
+Para qué lo usé: mostrar un resultado medido de un sistema con IA en uso real,
+  no sólo la descripción del proyecto.
+Por qué esto y no otra cosa: texto y ubicación (primer ítem de la experiencia
+  freelance, sin tocar nada más) los definió Franco. Las cifras las aportó él
+  tal cual; no se recalcularon acá.
+Problema resuelto: con el bullet nuevo los dos CV pasaban a 2 páginas (sólo
+  Idiomas se desbordaba). Se compactó el diseño de impresión en
+  cv/build-cv.mjs, sin tocar contenido: margen vertical 12 → 8 mm,
+  interlínea 1,45 → 1,38 y separación entre secciones 10 → 7 pt.
+Lo que aprendí: `npm run cv` avisa "2 páginas" pero igual publica el PDF;
+  hay que mirar el aviso antes de commitear. Y cv-data.mjs tiene CRLF: un
+  reemplazo por script con saltos de línea LF no encuentra el texto.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)
