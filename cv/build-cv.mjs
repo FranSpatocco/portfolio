@@ -104,9 +104,9 @@ function render(d) {
 <style>
   /* Sistema "Bento" del sitio, versión para imprimir: fondo blanco y el
      acento del modo claro */
-  @page { size: A4; margin: 12mm 15mm; }
+  @page { size: A4; margin: 8mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Geist", system-ui, sans-serif; font-size: 9.2pt; line-height: 1.45; color: #141416; }
+  body { margin: 0; font-family: "Geist", system-ui, sans-serif; font-size: 9.2pt; line-height: 1.38; color: #141416; }
   a { color: inherit; text-decoration: none; }
   mark { background: #fde68a; color: #141416; padding: 0 2px; }
   header { display: flex; align-items: center; gap: 12pt; padding: 11pt 12pt; border: 0.75pt solid #e2e2df; border-radius: 12pt; background: #f6f6f4; }
@@ -119,7 +119,7 @@ function render(d) {
   .contact a { color: #141416; }
   .nowrap { white-space: nowrap; }
   .sep { margin: 0 2pt; color: #4352d6; }
-  section { margin-top: 10pt; }
+  section { margin-top: 7pt; }
   h2 { display: flex; align-items: center; gap: 5pt; margin: 0 0 5pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #e2e2df; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #66666e; }
   h2::before { content: ""; width: 4.5pt; height: 4.5pt; border-radius: 50%; background: #4352d6; }
   p { margin: 0; }

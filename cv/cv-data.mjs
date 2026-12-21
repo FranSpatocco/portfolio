@@ -76,6 +76,7 @@ export const cv = {
         org: "Proyectos independientes, remoto",
         meta: "Ago 2026 – Actualidad",
         bullets: [
+          "Asistente IA en producción (portfolio) — Responde preguntas de visitantes con la API de Claude. Respondió 433 preguntas en sus primeras 24 h (17% desde un banco de respuestas fijas a costo cero; el resto a US$0,0002 por respuesta, US$0,08 en total), con límites por visitante y diarios. Recibió 38 intentos de prompt injection, extracción de instrucciones y pedidos fuera de tema, y se mantuvo en su rol. Las preguntas más repetidas pasaron al banco de respuestas fijas, así que ahora se responden gratis y el costo baja con el uso.",
           "Diseño y desarrollo apps web y mobile completas, desde la interfaz hasta el deploy (Grano & Co., Laufen, portfolio).",
         ],
       },
@@ -185,6 +186,7 @@ export const cv = {
         org: "Independent projects, remote",
         meta: "Aug 2026 – Present",
         bullets: [
+          "AI assistant in production (portfolio) — Answers visitor questions with the Claude API. Answered 433 questions in its first 24 hours (17% from a zero-cost FAQ bank, the rest at ~US$0.0002 each, US$0.08 total), with per-visitor and daily limits. Stayed in role through 38 prompt-injection, instruction-extraction and off-topic attempts. The most frequent questions were moved into the FAQ bank, so they are now answered for free and the cost drops as usage grows.",
           "Design and build complete web and mobile apps, from the interface to deploy (Grano & Co., Laufen, portfolio).",
         ],
       },
