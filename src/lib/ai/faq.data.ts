@@ -234,12 +234,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Cuántos años de experiencia tiene?",
       k: ["anos+de+experiencia", "cuantos+anos", "experiencia+profesional", "anos+programando"],
-      a: "El sitio no publica años de experiencia como desarrollador. Muestra tres proyectos de 2026 hechos de punta a punta y trabajo freelance desde agosto de 2026; antes fue encargado de depósito (octubre de 2025 a julio de 2026).",
+      a: "El sitio no publica años de experiencia como desarrollador. Muestra cuatro proyectos de 2026 y trabajo freelance desde agosto de 2026; antes fue encargado de depósito (octubre de 2025 a julio de 2026).",
     },
     en: {
       q: "How many years of experience does he have?",
       k: ["years+of+experience", "how+many+years", "how+long", "professional+experience", "years+coding"],
-      a: "The site does not publish years of experience as a developer. It shows three projects from 2026 built end to end and freelance work since August 2026; before that he was a warehouse lead (October 2025 to July 2026).",
+      a: "The site does not publish years of experience as a developer. It shows four projects from 2026 and freelance work since August 2026; before that he was a warehouse lead (October 2025 to July 2026).",
     },
   },
   {
@@ -248,12 +248,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Es junior, semi senior o senior?",
       k: ["junior", "semi+senior", "senior", "seniority"],
-      a: "El sitio no le asigna un nivel. Se formó como Analista de Sistemas y sus proyectos, todos de 2026, tienen demo y código público para evaluar el trabajo.",
+      a: "El sitio no le asigna un nivel. Se formó como Analista de Sistemas y sus proyectos, todos de 2026, tienen código público y los publicados también demo, para evaluar el trabajo.",
     },
     en: {
       q: "Is he junior, mid or senior?",
       k: ["junior", "mid+level", "senior", "seniority"],
-      a: "The site does not assign a level. He trained as a Systems Analyst and his projects, all from 2026, have a live demo and public code so you can judge the work.",
+      a: "The site does not assign a level. He trained as a Systems Analyst and his projects, all from 2026, have public code, and the published ones a live demo, so you can judge the work.",
     },
   },
   {
@@ -930,12 +930,12 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Dónde puedo ver las demos?",
       k: ["demo", "demos", "en+vivo", "ver+los+proyectos", "link+a+los+proyectos"],
-      a: "En la sección Proyectos del sitio: cada proyecto tiene su demo y su caso de estudio. Los dos publicados se abren en un clic, sin registrarse.",
+      a: "En la sección Proyectos del sitio: cada proyecto tiene su caso de estudio. Los dos publicados tienen demo y se abren en un clic, sin registrarse.",
     },
     en: {
       q: "Where can I see the demos?",
       k: ["demo", "demos", "live+demo", "see+the+projects", "link+to+the+projects"],
-      a: "In the Projects section of the site: each project has its demo and its case study. The two published ones open in one click, with no sign-up.",
+      a: "In the Projects section of the site: each project has its case study. The two published ones have a demo that opens in one click, with no sign-up.",
     },
   },
   {

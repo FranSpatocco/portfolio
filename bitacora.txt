@@ -953,6 +953,15 @@ Lo que aprendí: `npm run cv` avisa "2 páginas" pero igual publica el PDF;
   hay que mirar el aviso antes de commitear. Y cv-data.mjs tiene CRLF: un
   reemplazo por script con saltos de línea LF no encuentra el texto.
 
+[21/12/2026] DECISIÓN — Grano API entra a Proyectos como P-03
+Qué es: tercera tarjeta y caso de estudio (ES/EN), estado "En desarrollo", con
+  link al código y sin demo. Captura de /docs corriendo en local con SQLite.
+Para qué lo usé: mostrar el backend en Python que ya está en main.
+Por qué esto y no otra cosa: proyecto aparte del dashboard porque no está
+  desplegada ni conectada a él, y el texto lo dice.
+Problema resuelto: respuestas fijas del asistente que daban por hecho que todo
+  proyecto tenía demo o que eran tres.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

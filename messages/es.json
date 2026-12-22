@@ -65,7 +65,7 @@
       "about": "Sobre mí",
       "stack": "Tecnologías",
       "availability": "Contacto",
-    "work": "Cómo trabajo"
+      "work": "Cómo trabajo"
     },
     "errors": {
       "invalid": "No pude entender la pregunta. Probá reformularla en pocas palabras.",
@@ -111,6 +111,14 @@
         "problem": "Quería un proyecto mobile real, no una lista de tareas: algo que use el GPS del celular, dibuje un mapa en vivo y guarde los datos en la nube. Me inspiré en Strava, pero dejé de lado lo social para enfocarme en la carrera, con el mapa y los números como protagonistas. Como pieza de portfolio también tenía que poder probarse en un clic desde la computadora, sin registrarse y sin salir a correr.",
         "decisions": "Elegí Flutter para tener una sola base de código en Android y web. El GPS a veces da saltos imposibles, así que descarto las lecturas poco precisas y las que implicarían correr a más de 8 m/s; eso lo descubrí probando en una carrera real. El momento exacto en que se cruza cada kilómetro se calcula entre dos lecturas de GPS, para que los parciales sean precisos. La app se usa sin cuenta: hay una carrera de ejemplo para recorrerla desde la PC, y el registro se pide recién al guardar una carrera. Las animaciones están hechas con las herramientas propias de Flutter, sin librerías extra, y el diseño se adapta de verdad a la computadora (barra lateral, mapa con un panel al costado) en lugar de estirar la versión de celular.",
         "result": "Publicada en la web con Firebase Hosting e instalada y probada en un Android real, incluida una carrera al aire libre. Tiene tests de la lógica (parciales por kilómetro e intervalos) y de pantallas. Lo que más aprendí: los problemas importantes aparecieron recién en el dispositivo real (el login con Google que fallaba en Android, la distancia que se congelaba con la pantalla apagada, la barra de navegación tapando botones), así que probar en el celular desde temprano fue clave. Queda pendiente publicarla en las tiendas de aplicaciones."
+      },
+      "grano-api": {
+        "title": "Grano API",
+        "summary": "API REST en Python para una cafetería: catálogo, stock, ventas y estadísticas, con login y roles. Es el proyecto con el que estoy aprendiendo backend.",
+        "usage": "Todavía no está desplegada ni conectada al dashboard: el código, con sus instrucciones para correrla, está en GitHub.",
+        "problem": "Mi fuerte es el frontend y quería aprender backend con un caso que ya conocía: el de Grano & Co. El objetivo es una API propia, con base de datos relacional, que controle el stock al registrar una venta y responda las preguntas básicas del negocio, como cuánto se vendió, qué productos salen más y en qué horarios.",
+        "decisions": "La armé con FastAPI, SQLAlchemy y Alembic sobre PostgreSQL. Cada venta valida y descuenta el stock en una sola transacción, y el precio sale del catálogo, nunca de lo que manda el cliente. El acceso usa JWT con dos roles (administrador y solo lectura), las contraseñas se guardan como hash, el login tiene límite de intentos y los datos de entrada se validan de forma estricta con Pydantic.",
+        "result": "Tiene documentación interactiva, 34 tests automáticos, datos de demostración y configuración para Docker. Lo que sigue es desplegarla y sumar las funciones con IA: el resumen semanal y preguntas sobre el negocio con RAG."
       }
     },
     "viewCase": "Ver caso",

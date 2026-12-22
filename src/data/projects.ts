@@ -1,7 +1,7 @@
 // Datos no traducibles de cada proyecto. Los textos (título, resumen,
 // caso de estudio) viven en messages/{es,en}.json bajo projects.items.<slug>.
 export type Project = {
-  slug: "ai-dashboard" | "laufen" | "gsap-landing";
+  slug: "ai-dashboard" | "laufen" | "grano-api" | "gsap-landing";
   stack: string[];
   status: "inDevelopment" | "live";
   demoUrl?: string;
@@ -31,6 +31,13 @@ const allProjects: Project[] = [
     demoUrl: "https://laufen-app.web.app",
     repoUrl: "https://github.com/FranSpatocco/laufen",
     image: "/projects/laufen/overview.webp",
+  },
+  {
+    slug: "grano-api",
+    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Alembic", "Pydantic", "pytest", "Docker"],
+    status: "inDevelopment",
+    repoUrl: "https://github.com/FranSpatocco/grano-co-dashboard/tree/main/grano-api",
+    image: "/projects/grano-api/overview.webp",
   },
   {
     slug: "gsap-landing",
