@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Gauge, Layout, Phone } from "./icons";
+import { ArrowUpRight, Chat, Gauge, Layout, Phone } from "./icons";
 import Reveal from "./Reveal";
 
 const items = [
   { key: "landing", Icon: Layout },
   { key: "apps", Icon: Phone },
   { key: "performance", Icon: Gauge },
+  { key: "assistants", Icon: Chat },
 ] as const;
 
 export default function Services() {
@@ -30,7 +31,7 @@ export default function Services() {
           </div>
           <p className="leading-relaxed text-muted md:text-lg">{t("body")}</p>
         </div>
-        <ul className="mt-8 grid gap-2.5 md:mt-10 md:grid-cols-3 md:gap-4">
+        <ul className="mt-8 grid grid-cols-1 gap-2.5 md:mt-10 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {items.map(({ key, Icon }) => (
             <li
               key={key}

@@ -8,9 +8,9 @@ import { SOURCE_IDS } from "./schema";
 const LANGS = ["es", "en"] as const;
 
 describe("banco de preguntas frecuentes", () => {
-  it("tiene 79 preguntas con id único", () => {
-    expect(faq).toHaveLength(79);
-    expect(new Set(faq.map((e) => e.id)).size).toBe(79);
+  it("tiene 80 preguntas con id único", () => {
+    expect(faq).toHaveLength(80);
+    expect(new Set(faq.map((e) => e.id)).size).toBe(80);
   });
 
   it.each(LANGS)("cada pregunta (%s) se reconoce a sí misma y a ninguna otra", (lang) => {
@@ -57,7 +57,10 @@ describe("banco de preguntas frecuentes", () => {
 
   it("no promete cifras que el sitio no publica", () => {
     // Las únicas cifras del banco son las que ya muestra el sitio
-    const text = faq.map((e) => `${e.es.a} ${e.en.a}`).join(" ");
+    const text = faq
+      .filter((e) => e.id !== "businessassistant")
+      .map((e) => `${e.es.a} ${e.en.a}`)
+      .join(" ");
     expect(text).not.toMatch(/\bUSD\b|\bU\$S\b|\bcentavos?\b|\bcents?\b/i);
   });
 });

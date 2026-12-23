@@ -1058,12 +1058,28 @@ export const faq: FaqEntry[] = [
     es: {
       q: "¿Qué servicios freelance ofrece?",
       k: ["servicios", "ofrece", "landing", "pagina+web+para"],
-      a: "Landings y sitios institucionales, apps para web y celular con Flutter, y optimización de performance y SEO. Sitios rápidos, accesibles y bien posicionados.",
+      a: "Landings y sitios institucionales, apps para web y celular con Flutter, optimización de performance y SEO, y asistentes con IA para negocios. Sitios rápidos, accesibles y bien posicionados.",
     },
     en: {
       q: "Which freelance services does he offer?",
       k: ["services", "offer", "landing", "website+for"],
-      a: "Landing pages and company websites, web and mobile apps with Flutter, and performance and SEO optimization. Fast, accessible, well-positioned sites.",
+      a: "Landing pages and company websites, web and mobile apps with Flutter, performance and SEO optimization, and AI assistants for businesses. Fast, accessible, well-positioned sites.",
+    },
+  },
+  {
+    id: "businessassistant",
+    sources: ["availability"],
+    es: {
+      q: "¿Puede armar un asistente con IA para mi negocio?",
+      k: ["para+mi+negocio", "para+mi+empresa", "para+mi+comercio", "para+mi+local", "asistente+para+mi", "armar+un+asistente", "armarme+un+asistente"],
+      v: ["podes", "hacer", "haces", "armas", "armar", "armarme", "crear", "pagina", "web", "sitio", "asistente", "chatbot", "ia", "negocio", "empresa", "comercio", "local"],
+      a: "Sí. Franco arma un asistente para la web de tu negocio: vos cargás la información y el asistente responde las consultas de tus clientes las 24 horas, por centavos cada una. Este mismo asistente es un ejemplo real. Para una demo sin compromiso, escribile por LinkedIn o por el formulario de Contacto.",
+    },
+    en: {
+      q: "Can he build an AI assistant for my business?",
+      k: ["for+my+business", "for+my+company", "for+my+shop", "for+our+business", "for+our+company", "assistant+for+my", "build+me+an+assistant"],
+      v: ["can", "build", "make", "create", "website", "web", "page", "site", "assistant", "chatbot", "ai", "business", "company", "shop", "our"],
+      a: "Yes. Franco builds an assistant for your business website: you load the information and it answers your customers' questions 24 hours a day, for cents each. This very assistant is a real example. For a no-commitment demo, write to him on LinkedIn or through the Contact form.",
     },
   },
   {

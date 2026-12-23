@@ -962,6 +962,16 @@ Por qué esto y no otra cosa: proyecto aparte del dashboard porque no está
 Problema resuelto: respuestas fijas del asistente que daban por hecho que todo
   proyecto tenía demo o que eran tres.
 
+[23/12/2026] DECISIÓN — Servicio freelance: asistentes con IA para negocios
+Qué es: cuarta tarjeta en Servicios (ES/EN), respuesta fija para "¿me armás un
+  asistente?" y la regla equivalente en el system prompt.
+Para qué lo usé: ofrecer el servicio usando el asistente del sitio como ejemplo.
+Por qué esto y no otra cosa: respuesta fija para la pregunta común (no gasta
+  API); las variantes las responde Claude.
+Lo que aprendí / problema que resolví: el test que prohíbe cifras no publicadas
+  ahora exceptúa sólo la entrada nueva, porque "centavos" ya figura en el sitio.
+  La grilla de servicios pasó a 2x2 en tablet y 4 columnas en escritorio.
+
 ================================================================
 RESUMEN PARA CV / LINKEDIN
 (actualizar al cerrar cada fase)

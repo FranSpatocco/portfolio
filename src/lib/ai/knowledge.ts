@@ -85,6 +85,7 @@ export function buildKnowledge(lang: Lang): string {
       `Status: ${m.about.facts.status}. Work mode: ${m.about.facts.mode}. Location: ${data.location}.`,
       m.about.paragraphs.looking,
       `Freelance services: ${Object.values(m.services.items).join("; ")}.`,
+      m.services.assistantDetail,
       `Contact: the contact form on this site (main channel) or LinkedIn ${site.linkedin}; also GitHub ${site.github}. Franco's email address is deliberately not published: never write one, point to the form or LinkedIn instead.`,
     ]),
   );

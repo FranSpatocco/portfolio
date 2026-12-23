@@ -181,8 +181,10 @@
     "items": {
       "landing": "Landings y sitios institucionales",
       "apps": "Apps para web y celular con Flutter",
-      "performance": "Optimización de performance y SEO"
+      "performance": "Optimización de performance y SEO",
+      "assistants": "Asistentes con IA para negocios"
     },
+    "assistantDetail": "Asistentes con IA para negocios: Franco arma asistentes para la web de cualquier negocio, que responden las consultas de sus clientes las 24 horas con la información que el negocio carga, y cuestan centavos por consulta. Ejemplo real: el asistente de este mismo portfolio.",
     "cta": "Pedir presupuesto",
     "label": "Para clientes"
   },

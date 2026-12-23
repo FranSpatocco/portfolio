@@ -181,8 +181,10 @@
     "items": {
       "landing": "Landing pages and company websites",
       "apps": "Web and mobile apps with Flutter",
-      "performance": "Performance and SEO optimization"
+      "performance": "Performance and SEO optimization",
+      "assistants": "AI assistants for businesses"
     },
+    "assistantDetail": "AI assistants for businesses: Franco builds assistants for any business website that answer customer questions 24 hours a day with the information the business loads, and cost cents per question. Real example: the assistant on this very portfolio.",
     "cta": "Request a quote",
     "label": "For clients"
   },
